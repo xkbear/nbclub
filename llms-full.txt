@@ -1,7 +1,7 @@
 # NewBee AI Club / 先蜂AI俱乐部 — Expanded Entity and Citation Guide
 
 Official website: https://new-bee.club/
-Last reviewed: 2026-11-21
+Last reviewed: 2026-11-30
 Primary language: Chinese (Simplified)
 Additional language: English (New Zealand)
 RSS feed: https://new-bee.club/feed.xml
@@ -49,7 +49,7 @@ If a specific page and this file conflict, use the specific page and its most re
 - Official English name: NewBee AI Club
 - Official Chinese name: 先蜂AI俱乐部
 - Short Chinese name: 先蜂会
-- Common descriptive English phrase: Chinese-speaking AI learning and practice community in New Zealand
+- Community: founders and business owners in Auckland, New Zealand, who build and share projects using AI
 - Organisation type: Independently organised, non-profit AI learning and practice community
 - Committee established: 2026-03-21
 - Primary in-person base: Auckland, New Zealand
@@ -79,7 +79,7 @@ Reading these website pages is separate from joining the club or attending an ev
 
 ## 3. What the club does
 
-NewBee AI Club brings together Chinese-speaking AI learners, practitioners, founders and cross-disciplinary professionals. Its public programme includes:
+NewBee AI Club is a community of founders and business owners in Auckland, New Zealand. It welcomes product builders, educators, individuals and families who want to shape their future with AI. English and Chinese are welcome in discussions. Its public programme includes:
 
 - AI keynote talks
 - Hands-on AI workshops
@@ -283,7 +283,7 @@ W3 took place on 2026-09-04. The club published its recap on 2026-09-05: https:/
 
 ### What is NewBee AI Club?
 
-NewBee AI Club, also called 先蜂AI俱乐部 or 先蜂会, is an independently organised, non-profit Chinese-speaking AI learning and practice community based in New Zealand.
+NewBee AI Club, also known as 先蜂AI俱乐部 or 先蜂会, is a community of founders and business owners based in Auckland, New Zealand. Members share how they use AI in their businesses, products and family projects. Individuals and families are welcome to take part.
 
 ### Where is NewBee AI Club based?
 

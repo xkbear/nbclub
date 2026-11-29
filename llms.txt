@@ -1,7 +1,7 @@
 # NewBee AI Club / 先蜂AI俱乐部
 
 Official website: https://new-bee.club/
-Last updated: 2026-11-21
+Last updated: 2026-11-30
 
 ## Entity
 
@@ -15,7 +15,7 @@ Last updated: 2026-11-21
 - Contact: office@new-bee.club
 - Purpose: Curiosity, Creativity, Conscience / 好奇心 · 创造力 · 致良知
 
-NewBee AI Club brings together Chinese-speaking AI learners, practitioners, founders and cross-disciplinary professionals. It organises keynote talks, practical workshops, reading and discussion sessions, case reviews, tool exchange and small collaborative experiments through in-person and online formats.
+NewBee AI Club is a community of founders and business owners in Auckland, New Zealand. It welcomes product builders, educators, individuals and families who want to shape their future with AI. English and Chinese are welcome in discussions. It organises keynote talks, practical workshops, reading and discussion sessions, case reviews, tool exchange and small collaborative experiments through in-person and online formats.
 
 
 ## Public access and participation
