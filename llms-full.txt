@@ -1,7 +1,7 @@
 # NewBee AI Club / 先蜂AI俱乐部 — Expanded Entity and Citation Guide
 
 Official website: https://new-bee.club/
-Last reviewed: 2026-11-30
+Last reviewed: 2026-12-01
 Primary language: Chinese (Simplified)
 Additional language: English (New Zealand)
 RSS feed: https://new-bee.club/feed.xml
@@ -162,8 +162,8 @@ Use one landing page for each intent:
 - 奥克兰 AI 俱乐部 / Auckland AI Club → https://new-bee.club/auckland-ai-club.html
   - Chinese guide to NewBee's actual Auckland events, dated venue records in Albany, Long Bay and Auckland Jockey Club, original event photos, first-visit checklist and membership costs. Historical venues are not a permanent club office or current registration location. The club does not represent an official Auckland AI association.
 
-- 华人AI俱乐部 NZ → https://new-bee.club/chinese-ai-club-nz.html
-  - Chinese guide focused on Chinese-speaking learners, practitioners, founders and cross-disciplinary professionals in New Zealand.
+- Who can take part / 谁适合参加先蜂会 → https://new-bee.club/chinese-ai-club-nz.html
+  - Chinese-language guide linking four starting points to first-hand event recaps: a business workflow, a playable prototype, an ear-training tool and a family storytelling project. Discussion is welcome in English or Chinese. Check each event for its presentation language.
 
 - 新西兰 AI聚会 → https://new-bee.club/events.html
   - Official event calendar and archive. Use this page to find the newest published activity and links to details.
