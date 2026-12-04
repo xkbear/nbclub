@@ -44,6 +44,10 @@ const pages = [
 const failures = [];
 const warnings = [];
 const schemaTypes = new Set();
+// https://schema.org/EventStatusType
+const eventStatuses = new Set([
+  "EventCancelled", "EventMovedOnline", "EventPostponed", "EventRescheduled", "EventScheduled"
+]);
 const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
 
 function fail(file, message) {
@@ -64,16 +68,24 @@ function hasMeta(html, key, value) {
   return tags.some((tag) => attr(tag, key) === value && attr(tag, "content"));
 }
 
-function collectSchemaTypes(value) {
+function checkStructuredData(file, value) {
   if (Array.isArray(value)) {
-    for (const item of value) collectSchemaTypes(item);
+    for (const item of value) checkStructuredData(file, item);
     return;
   }
   if (!value || typeof value !== "object") return;
+  if ("eventStatus" in value) {
+    const statuses = Array.isArray(value.eventStatus) ? value.eventStatus : [value.eventStatus];
+    for (const status of statuses) {
+      const id = typeof status === "string" ? status : status?.["@id"];
+      const term = typeof id === "string" ? id.replace(/^(?:https?:\/\/schema\.org\/|schema:)/, "") : null;
+      if (!eventStatuses.has(term)) fail(file, `invalid Schema.org eventStatus: ${JSON.stringify(status)}`);
+    }
+  }
   const type = value["@type"];
   if (Array.isArray(type)) type.forEach((item) => schemaTypes.add(item));
   else if (typeof type === "string") schemaTypes.add(type);
-  for (const nested of Object.values(value)) collectSchemaTypes(nested);
+  for (const nested of Object.values(value)) checkStructuredData(file, nested);
 }
 
 for (const file of pages) {
@@ -142,7 +154,7 @@ for (const file of pages) {
     try {
       const schema = JSON.parse(source);
       schemas.push(...(schema["@graph"] ?? (Array.isArray(schema) ? schema : [schema])));
-      collectSchemaTypes(schema);
+      checkStructuredData(file, schema);
     } catch (error) {
       fail(file, `invalid JSON-LD (${error.message})`);
     }
