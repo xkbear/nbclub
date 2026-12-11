@@ -13,6 +13,7 @@ const pages = [
   "links.html",
   "whitepaper.html",
   "apply.html",
+  "apply-en.html",
   "anthem.html",
   "events.html",
   "support.html",
@@ -103,7 +104,7 @@ for (const file of pages) {
   if (/class=["'][^"']*\b(?:footer-topics|intent-nav)\b/.test(body)) fail(file, "keyword-only navigation must not return");
   const footer = body.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0] ?? "";
   const englishPage = /<html\s+lang="en/.test(html);
-  for (const target of [englishPage ? "events-en.html" : "events.html", "whitepaper.html", "anthem.html", "apply.html", "mailto:office@new-bee.club", "feed.xml"]) {
+  for (const target of [englishPage ? "events-en.html" : "events.html", "whitepaper.html", "anthem.html", englishPage ? "apply-en.html" : "apply.html", "mailto:office@new-bee.club", "feed.xml"]) {
     if (!footer.includes('href="' + target + '"')) fail(file, `missing useful footer link (${target})`);
   }
   for (const shared of ["assets/theme.js", "assets/site.css", "assets/site.js", "assets/analytics.js"]) {

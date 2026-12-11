@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const pairs = [
+  ['apply.html', 'apply-en.html'],
   ['events.html', 'events-en.html'],
   ['support.html', 'support-en.html'],
   ['event-2026-11-15-nxt.html', 'event-2026-11-15-nxt-en.html']
@@ -54,4 +55,4 @@ for (const lang of ['en-NZ', 'zh-CN']) {
   assert.equal(button.textContent, lang==='en-NZ' ? '↻ Retry playback' : '↻ 重试播放');
   assert(status.textContent.includes(lang==='en-NZ' ? 'Playback failed' : '播放遇到问题'));
 }
-console.log('BILINGUAL CHECK PASSED: 30 public navigation routes, reciprocal language pairs, 14 summaries, speaker credits, complete S01 content and safe shared video.');
+console.log(`BILINGUAL CHECK PASSED: ${pages.length} public navigation routes, reciprocal language pairs, 14 summaries, speaker credits, complete S01 content and safe shared video.`);

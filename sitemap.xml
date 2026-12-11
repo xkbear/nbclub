@@ -18,9 +18,19 @@
   </url>
   <url>
     <loc>https://new-bee.club/apply.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://new-bee.club/apply.html"/>
+    <xhtml:link rel="alternate" hreflang="en-NZ" href="https://new-bee.club/apply-en.html"/>
+  </url>
+  <url>
+    <loc>https://new-bee.club/apply-en.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://new-bee.club/apply.html"/>
+    <xhtml:link rel="alternate" hreflang="en-NZ" href="https://new-bee.club/apply-en.html"/>
   </url>
   <url>
     <loc>https://new-bee.club/xin-xilan-ai-club.html</loc>
@@ -44,7 +54,7 @@
   </url>
   <url>
     <loc>https://new-bee.club/new-zealand-ai-club.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en-NZ" href="https://new-bee.club/new-zealand-ai-club.html"/>

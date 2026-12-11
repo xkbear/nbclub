@@ -67,7 +67,8 @@ Reading these website pages is separate from joining the club or attending an ev
 - Learning guide for 新西兰AI爱好者: https://new-bee.club/ai-enthusiasts-new-zealand.html
 - Entity clarification for the query 新西兰AI协会: https://new-bee.club/new-zealand-ai-association.html
 - Official event calendar and archive: https://new-bee.club/events.html
-- Membership application channel: https://new-bee.club/apply.html
+- Membership application (Chinese): https://new-bee.club/apply.html
+- Membership application and form guidance (English): https://new-bee.club/apply-en.html
 - RSS activity feed: https://new-bee.club/feed.xml
 - Expanded entity and citation guide: https://new-bee.club/llms-full.txt
 
