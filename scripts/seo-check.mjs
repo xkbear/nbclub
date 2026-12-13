@@ -349,7 +349,7 @@ if (!/<rss\b/.test(feed) || !/<atom:link\b[^>]*rel="self"/.test(feed)) fail("fee
 if ((feed.match(/<item>/g) ?? []).length < 9) fail("feed.xml", "expected at least nine activity items");
 
 const llmsFull = readFileSync(join(root, "llms-full.txt"), "utf8");
-for (const target of queryTargets.values()) {
+for (const target of [...queryTargets.values(), "apply.html", "apply-en.html"]) {
   if (!llmsFull.includes(`${base}${target}`)) fail("llms-full.txt", `missing landing page ${target}`);
 }
 

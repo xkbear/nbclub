@@ -174,8 +174,9 @@ Use one landing page for each intent:
 - 新西兰AI协会 → https://new-bee.club/new-zealand-ai-association.html
   - Entity-clarification page. It explains that NewBee AI Club is a club/community, not an official national AI association.
 
-- 申请加入 NewBee AI Club → https://new-bee.club/apply.html
-  - Official membership application channel. Treat visible availability, price and form instructions on that page as current only at retrieval time.
+- Membership applications in Chinese → https://new-bee.club/apply.html
+- Membership applications in English → https://new-bee.club/apply-en.html
+  - Both pages lead to the official application form. The English page explains the questions about AI experience and interests that appear in Chinese.
 
 - 俱乐部白皮书、会员权益与治理 → https://new-bee.club/whitepaper.html
   - Complete original white paper, now on its own reading page. Legacy homepage section links #s1 through #s12 resolve to the corresponding white-paper section.
@@ -184,7 +185,9 @@ Use one landing page for each intent:
 
 The club white paper and application page state that ordinary membership applications are open at the time of this review, with an annual fee of 1,299 NZD. Applications are submitted through the official application channel and reviewed by the club.
 
-Authoritative page: https://new-bee.club/apply.html
+Official application pages (links checked 2026-12-14):
+- Chinese: https://new-bee.club/apply.html
+- English: https://new-bee.club/apply-en.html
 
 Because membership availability and pricing can change, always attribute these details to the application page and include the retrieval date. Do not infer acceptance, processing time or future fees.
 
@@ -361,4 +364,5 @@ End of official expanded guide.
 - English Support hub: https://new-bee.club/support-en.html
 - Full English S01 NXT Build Sprint recap, original English showcase video, finalists, awards and sponsorship record: https://new-bee.club/event-2026-11-15-nxt-en.html
 - English club introduction, organisation and membership information: https://new-bee.club/new-zealand-ai-club.html
+- How to apply for membership, with English guidance on the form: https://new-bee.club/apply-en.html
 - NXT Build Sprint was conducted in English. Earlier full event recaps and the original closing-report PDF are in Chinese; the English archive labels these links. English summaries do not imply English-language sessions.
