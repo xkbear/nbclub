@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {parse} from 'node:path';
 import {runInNewContext} from 'node:vm';
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const pairs = [
@@ -12,6 +13,20 @@ const pairs = [
 const pages = [...read('sitemap.xml').matchAll(/<loc>https:\/\/new-bee.club\/([^<]*)<\/loc>/g)].map(m=>m[1] || 'index.html');
 for (const file of pages) {
   const html = read(file), english = html.includes('<html lang="en-NZ"');
+  // In bilingual event programmes the illustration and scannable QR may be shared,
+  // but every text-bearing poster and its thumbnail must use the English edition.
+  if (english && file.startsWith('event-') && html.includes('class="tea-programme"')) {
+    const original = read(file.replace('-en.html', '.html'));
+    const posters = page => [...page.matchAll(/<a [^>]*href="(assets\/events\/[^"]+\.(?:jpg|webp|png))"[^>]*>([\s\S]*?)<\/a>/g)]
+      .map(([,full,body]) => [full, body.match(/<img [^>]*src="([^"]+)"/)?.[1]]);
+    const localise = path => path.replace(/\/([^/]+)$/, '/en/$1');
+    const expected = posters(original).map(([full,thumb]) => {
+      const isThumbnail = thumb && parse(thumb).name === parse(full).name;
+      return [localise(full), isThumbnail ? localise(thumb) : thumb];
+    });
+    assert(expected.length, file + ': missing source posters');
+    assert.deepEqual(posters(html), expected, file + ': check English poster links and thumbnails');
+  }
   const header = html.match(/<header class="site-header">[\s\S]*?<\/header>/)[0];
   for (const type of ['desktop-nav', 'mobile-nav']) {
     const nav = header.match(new RegExp('<nav class="' + type + '"[^>]*>[\\s\\S]*?<\\/nav>'))[0];
