@@ -1,7 +1,7 @@
 # NewBee AI Club / 先蜂AI俱乐部
 
 Official website: https://new-bee.club/
-Last updated: 2026-12-01
+Last updated: 2026-12-15
 
 ## Entity
 
@@ -31,6 +31,14 @@ Reading these website pages is separate from joining the club or attending an ev
 - English business workflow checklist, five questions: https://new-bee.club/new-zealand-ai-club.html#business-workflow
 - English one-week family practice summary: https://new-bee.club/new-zealand-ai-club.html#family-practice
 - People, governance and public sources: https://new-bee.club/new-zealand-ai-club.html#organisation-sources
+
+## W5 · 一壶茶，四道 AI / One Pot of Tea, Four AI Stories
+
+- Scheduled for Friday 18 December 2026, 10:30 am NZDT in Newmarket, Auckland. The club's 15th and final event of 2026. This is an invitation, not a recap.
+- Gavin Yang: overseas merchandise sales; 蔡不肉麻麻: multi-model AI workflows; Fred Zhang: classical poetry, songs and music videos; Andy Wang: architectural design. Four 15-minute talks followed by an hour of three-minute stories from the room.
+- In person: tea and refreshments, members free, non-members NZ$10. For online viewing use the separate WeChat Channels reservation code (品哥 Pingo 聊 AI).
+- 中文与直播预约: https://new-bee.club/event-2026-12-18-w5.html#live
+- English programme and in-person registration: https://new-bee.club/event-2026-12-18-w5-en.html
 
 ## S01 Support · NXT Build Sprint
 

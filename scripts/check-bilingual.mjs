@@ -5,6 +5,7 @@ const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8'
 const pairs = [
   ['apply.html', 'apply-en.html'],
   ['events.html', 'events-en.html'],
+  ['event-2026-12-18-w5.html', 'event-2026-12-18-w5-en.html'],
   ['support.html', 'support-en.html'],
   ['event-2026-11-15-nxt.html', 'event-2026-11-15-nxt-en.html']
 ];
