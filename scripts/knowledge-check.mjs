@@ -98,4 +98,58 @@ for (const file of ["llms.txt", "llms-full.txt", "feed.xml"]) {
     assert.ok(source.includes("#" + fragment), `${file}: source link for ${fragment}`);
   }
 }
-console.log("KNOWLEDGE CHECK PASSED: 5 visible learning paths, " + archive.length + " source activities, 3 attributed methods, valid section links, matching discovery summaries, and unchanged presentation noindex boundaries.");
+
+// Keep the two sitemap variants and dated articles in sync, including older recaps.
+const pageMap = new Map([...read("sitemap-pages.xml").matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)]
+  .map(([, url, date]) => [url, date]));
+for (const [url, lastmod] of sitemapDates) {
+  assert.equal(pageMap.get(url), lastmod, url + ": sitemap dates disagree");
+  const file = new URL(url).pathname.slice(1) || "index.html";
+  for (const item of schemas(read(file))) {
+    if (item.dateModified && ["BlogPosting", "WebPage", "CollectionPage"].includes(item["@type"])) {
+      assert.equal(item.dateModified, lastmod, file + ": dated article and sitemap disagree");
+    }
+  }
+}
+// Each claim in a guide should open the exact passage a reader can verify.
+const booking = "event-2026-06-05-w1.html#booking-check";
+const englishBooking = "new-zealand-ai-club.html#booking-check";
+const worksheet = "assets/resources/booking-change-check.txt";
+const passages = [
+  "event-2026-05-04.html#industry-brief",
+  "event-2026-09-04-w3.html#story-game",
+  "event-2026-10-15-k6.html#listeningdesk",
+  "event-2026-11-14-k7.html#first-playable"
+];
+for (const file of ["chinese-ai-club-nz.html", "new-zealand-ai-club.html", "xin-xilan-ai-club.html", hubFile]) {
+  const html = read(file);
+  const page = schemas(html).find(item => ["WebPage", "CollectionPage"].includes(item["@type"]));
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+  const visibleLinks = new Set([...main.matchAll(/<a\b[^>]*href="([^"]+)"/g)]
+    .map(([, href]) => new URL(href, base + file).href));
+  const citedExamples = file === hubFile ? [] : file === "xin-xilan-ai-club.html" ? passages.slice(0, 3) : passages;
+  for (const href of [...citedExamples, booking]) {
+    assert.ok(page.citation.includes(base + href), file + ": missing source " + href);
+  }
+  for (const url of page.citation) assert.ok(visibleLinks.has(url), file + ": citation outside article " + url);
+  assert.equal(page.publisher["@id"], base + "#organization");
+}
+for (const href of [booking, englishBooking, ...passages]) {
+  const [file, id] = href.split("#");
+  assert.equal(read(file).split('id="' + id + '"').length, 2, file + ": unique section " + id);
+}
+for (const file of ["llms.txt", "llms-full.txt", "events-en.html"]) {
+  const links = file.endsWith(".txt") ? [booking, englishBooking, worksheet, ...passages] : [booking, englishBooking];
+  for (const href of links) {
+    assert.ok(read(file).includes(file.endsWith(".txt") ? base + href : 'href="' + href + '"'), file + ": " + href);
+  }
+}
+const workshop = read(booking.split("#")[0]);
+const recap = schemas(workshop).find(item => item["@type"] === "BlogPosting");
+assert.equal(recap.hasPart.url, base + worksheet);
+assert.deepEqual(recap.hasPart.inLanguage, ["zh-CN", "en-NZ"]);
+assert.equal(recap.dateModified, sitemapDates.get(base + booking.split("#")[0]));
+for (const html of [workshop, english, hub]) assert.ok(html.includes('href="' + worksheet + '" download'));
+for (const term of ["B-17", "B-71", "10:30", "14:00", "核对", "Checks"]) assert.ok(read(worksheet).includes(term));
+
+console.log("KNOWLEDGE CHECK PASSED: 5 paths, " + archive.length + " activity records, 4 member examples, bilingual booking exercise, matching sources and presentation noindex boundaries.");

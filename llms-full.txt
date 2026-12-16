@@ -1,9 +1,9 @@
 # NewBee AI Club / 先蜂AI俱乐部 — Expanded Entity and Citation Guide
 
 Official website: https://new-bee.club/
-Last reviewed: 2026-12-15
-Primary language: Chinese (Simplified)
-Additional language: English (New Zealand)
+Last reviewed: 2026-12-17
+Discussion languages: English and Chinese. Check each event notice for the presentation language.
+Archive: English summaries and original accounts, most of them in Chinese.
 RSS feed: https://new-bee.club/feed.xml
 
 ## W5 · 一壶茶，四道 AI / One Pot of Tea, Four AI Stories
@@ -80,6 +80,13 @@ Reading these website pages is separate from joining the club or attending an ev
 - English public access and membership explanation: https://new-bee.club/new-zealand-ai-club.html#public-access
 - Chinese public access explanation: https://new-bee.club/xin-xilan-ai-club.html#public-access
 - English content workflow, six stages and four review checkpoints: https://new-bee.club/new-zealand-ai-club.html#content-workflow
+- W1 follow-up exercise with fictional bookings, Chinese: https://new-bee.club/event-2026-06-05-w1.html#booking-check
+- Booking exercise in English: https://new-bee.club/new-zealand-ai-club.html#booking-check
+- Bilingual sample emails and answer key, plain text: https://new-bee.club/assets/resources/booking-change-check.txt
+- Knight on weekly industry briefs and sales decisions: https://new-bee.club/event-2026-05-04.html#industry-brief
+- Michael on turning a novel into a branching story: https://new-bee.club/event-2026-09-04-w3.html#story-game
+- ListeningDesk, a six-person needs survey and a live audio problem: https://new-bee.club/event-2026-10-15-k6.html#listeningdesk
+- Cindy demonstration, building a first playable prototype: https://new-bee.club/event-2026-11-14-k7.html#first-playable
 - W2 Chinese and English content brief worksheet (TXT), prepared by the club from the recap; free to read without membership or login: https://new-bee.club/assets/resources/w2-content-brief.txt
 - English business workflow checklist, five questions: https://new-bee.club/new-zealand-ai-club.html#business-workflow
 - English one-week family practice summary: https://new-bee.club/new-zealand-ai-club.html#family-practice

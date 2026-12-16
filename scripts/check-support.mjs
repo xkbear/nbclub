@@ -13,7 +13,7 @@ assert.equal(event.sponsor.name,'NewBee AI Club · 先蜂会');
 assert.equal(event.startDate,'2026-11-14T11:00:00+13:00');
 assert.equal(event.endDate,'2026-11-15T16:30:00+13:00');
 assert(!event.offers&&!event.eventStatus);
-for(const s of ['待发放','约 24','17','51','NZ$300','NZ$325','https://luma.com/xjt7e6tj',assets+'nxt-build-sprint-report.pdf'])assert(detail.includes(s),s);
+for(const s of ['获奖结果已公布','本页未核实各笔到账','不将奖项金额写成实际到款','公布奖金合计 NZ$300','约 24','17','51','NZ$300','NZ$325','https://luma.com/xjt7e6tj',assets+'nxt-build-sprint-report.pdf'])assert(detail.includes(s),s);
 assert(!detail.includes('mp.weixin.qq.com'), 'Luma is the actual source; do not fabricate a WeChat original');
 assert(hub.includes(page));
 assert(home.includes('class="hero-photo is-recap is-support-recap"'));

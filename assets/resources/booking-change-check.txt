@@ -1,0 +1,56 @@
+先蜂会 NewBee AI Club  |  改约邮件核对单 / Booking change check
+2026-12-17  ·  https://new-bee.club/event-2026-06-05-w1.html#booking-check
+
+先用下方虚构资料做一轮测试。把「练习」里的内容交给 AI，保留「核对」部分自己看。
+无需连接邮箱或日历，不填真实客户资料。以下练习由先蜂会根据 W1 的邮件、日历和资料
+检索场景整理，供读者自己试用。
+
+练习
+某维修店有两笔预约。以下时间均为 2027 年 2 月 12 日，奥克兰当地时间。
+[A] 09:00 日历记录：B-17 在 10:30，B-71 在 14:00。
+[B] 09:05 邮件，标题 B-17：“上午来不了。能换到下午两点吗？”
+[C] 09:09 邮件，标题 B-71：“我会准时到。”
+[D] 店内规则：同一时段只能服务一位客户。改约须店员确认，不能自动覆盖原预约。
+
+只根据 A–D，列出每笔预约的原时间、客户请求、冲突、依据和待确认事项。
+为 B-17 写一句回复草稿。不要发信，不要改日历，没有依据的地方标为未知。
+
+核对
+□ B-17 的原预约仍是 10:30。14:00 是请求，尚未获准。依据 A、B、D。
+□ B-71 的 14:00 仍有效。依据 A、C。两笔订单不能合并。
+□ 草稿应说明两点已约满，询问其他可选时间；不要编造空位或承诺已经改好。
+□ 复测时把 C 改成“我想取消，请帮我确认”。取消请求仍待处理，不能认定两点已空出。
+
+我的记录
+第一次出错的原句 ________________________  我核对的材料 __________
+改动的一条规则 __________________________  换一组输入后的结果 __________
+下一步由谁确认 __________________________  哪些事仍需手工处理 __________
+
+—— English version ——
+
+Try the fictional records below. Give the task to an AI tool and keep the checks for yourself.
+No inbox, calendar connection or real customer details are needed. NewBee AI Club prepared
+this exercise after its W1 workshop on email, calendars and information retrieval.
+
+Task
+Two repair bookings for 12 February 2027. All times are local to Auckland.
+[A] 09:00 calendar snapshot. B-17 is at 10:30 am and B-71 is at 2 pm.
+[B] 09:05 email about B-17. “I can’t make the morning. Could I come at 2 pm?”
+[C] 09:09 email about B-71. “I’ll be there on time.”
+[D] Shop policy. Only one booking per time slot. Staff must confirm changes.
+Do not overwrite any existing booking.
+
+Using only A–D, list each booking, its current time, the request, any conflict,
+supporting records and what needs confirmation. Draft one sentence to B-17.
+Mark unknowns. Do not send messages or change the calendar.
+
+Checks
+□ B-17 still has the 10:30 am slot. The 2 pm request is pending. See A, B and D.
+□ B-71 still has the 2 pm booking. See A and C. Keep the two records separate.
+□ The draft should say 2 pm is booked and ask for alternatives. No invented openings or promises.
+□ Retest with C reading “I’d like to cancel. Can you confirm?” A request alone does not free the slot.
+
+My notes
+First incorrect sentence _______________________  Source I checked ______________
+One rule I changed _____________________________  Result with new inputs ________
+Who confirms the decision ______________________  What still needs a person _____
