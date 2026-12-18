@@ -271,6 +271,24 @@ if (!latestRecap || !mainRecap) {
   const speaker = latestRecap.html.match(/<p class="story-speaker">([\s\S]*?)<\/p>/)?.[1];
   if (speaker && speaker.split(/<br\s*\/?\s*>| · /).some((part) => !mainRecap.includes(part))) fail("index.html", "main recap must retain the latest keynote's speaker roles");
 }
+// The scheduled W5 date has passed. Keep links from the original notice usable.
+for (const suffix of ["", "-en"]) {
+  const file = 'event-2026-12-18-w5' + suffix + '.html';
+  const html = readFileSync(join(root, file), "utf8");
+  if (/w5-ai-tea\/register|wechat-live-qr|EventScheduled|"offers"\s*:|预约微信直播|Reserve (?:the )?livestream/i.test(html)) {
+    fail(file, "W5 must not advertise expired reservations or tickets");
+  }
+  for (const id of ["live", "talks"]) {
+    if (!html.includes('id="' + id + '"')) fail(file, "missing W5 anchor #" + id);
+  }
+}
+for (const file of ["events.html", "events-en.html", "new-zealand-ai-club.html", "auckland-ai-club.html", "feed.xml", "llms.txt", "llms-full.txt"]) {
+  const text = readFileSync(join(root, file), "utf8");
+  if (/w5(?:-en)?\.html#live">(?:预约微信直播|Reserve livestream)|w5\.html[^<]*<\/a>[^<]*(?:现场报名|预约微信直播)|12 月 18 日[^<]*可预约微信|直播预约: .*w5\.html|in-person registration: .*w5-en\.html/i.test(text)) {
+    fail(file, "outdated W5 booking instructions");
+  }
+}
+
 const k6Signup = "https://events.new-bee.club/events/2026-10-15-k6-ai-childhood/register";
 const k6Source = "https://mp.weixin.qq.com/s/coZNN4iDENlnRnyYuW9faw";
 for (const file of ["index.html", "events.html", "event-2026-10-15-k6.html", "feed.xml", "llms.txt", "llms-full.txt"]) {
