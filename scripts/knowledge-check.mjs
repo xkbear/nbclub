@@ -113,6 +113,7 @@ for (const [url, lastmod] of sitemapDates) {
 }
 // Each claim in a guide should open the exact passage a reader can verify.
 const booking = "event-2026-06-05-w1.html#booking-check";
+const englishSource = href => href.replace(".html#", "-en.html#");
 const englishBooking = "new-zealand-ai-club.html#booking-check";
 const worksheet = "assets/resources/booking-change-check.txt";
 const passages = [
@@ -129,17 +130,17 @@ for (const file of ["chinese-ai-club-nz.html", "new-zealand-ai-club.html", "xin-
     .map(([, href]) => new URL(href, base + file).href));
   const citedExamples = file === hubFile ? [] : file === "xin-xilan-ai-club.html" ? passages.slice(0, 3) : passages;
   for (const href of [...citedExamples, booking]) {
-    assert.ok(page.citation.includes(base + href), file + ": missing source " + href);
+    assert.ok(page.citation.includes(base + (file === "new-zealand-ai-club.html" ? englishSource(href) : href)), file + ": missing source " + href);
   }
   for (const url of page.citation) assert.ok(visibleLinks.has(url), file + ": citation outside article " + url);
   assert.equal(page.publisher["@id"], base + "#organization");
 }
-for (const href of [booking, englishBooking, ...passages]) {
+for (const href of [booking, englishBooking, ...passages, ...[booking, ...passages].map(englishSource)]) {
   const [file, id] = href.split("#");
   assert.equal(read(file).split('id="' + id + '"').length, 2, file + ": unique section " + id);
 }
 for (const file of ["llms.txt", "llms-full.txt", "events-en.html"]) {
-  const links = file.endsWith(".txt") ? [booking, englishBooking, worksheet, ...passages] : [booking, englishBooking];
+  const links = file.endsWith(".txt") ? [booking, englishBooking, worksheet, ...passages, ...[booking, ...passages].map(englishSource)] : [englishSource(booking), englishBooking];
   for (const href of links) {
     assert.ok(read(file).includes(file.endsWith(".txt") ? base + href : 'href="' + href + '"'), file + ": " + href);
   }

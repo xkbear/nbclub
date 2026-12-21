@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>NewBee AI Club · Events and stories</title>
+    <link>https://new-bee.club/events-en.html</link>
+    <description>Public event recaps from NewBee AI Club in Auckland and online. Items follow the original publication dates.</description>
+    <language>en-NZ</language>
+    <lastBuildDate>Mon, 21 Dec 2026 13:02:37 GMT</lastBuildDate>
+    <atom:link href="https://new-bee.club/feed-en.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>S01 · NXT Build Sprint</title>
+      <link>https://new-bee.club/event-2026-11-15-nxt-en.html</link>
+      <guid isPermaLink="true">https://new-bee.club/event-2026-11-15-nxt-en.html</guid>
+      <pubDate>Sat, 21 Nov 2026 17:45:00 +1300</pubDate>
+      <atom:link rel="alternate" hreflang="zh-CN" href="https://new-bee.club/event-2026-11-15-nxt.html"/>
+      <description>See the 17 projects, watch the final showcase and read how NewBee AI Club supported the event organised by NXT.</description>
+    </item>
+    <item>
+      <title>K7 · AI game development with Huang Yimeng</title>
+      <link>https://new-bee.club/event-2026-11-14-k7-en.html</link>
+      <guid isPermaLink="true">https://new-bee.club/event-2026-11-14-k7-en.html</guid>
+      <pubDate>Mon, 16 Nov 2026 09:06:00 +1300</pubDate>
+      <atom:link rel="alternate" hreflang="zh-CN" href="https://new-bee.club/event-2026-11-14-k7.html"/>
+      <description>At NEXT Park in Albany, XD CEO Huang Yimeng (Dash) discussed AI game development. Cindy demonstrated how to build and refine a first playable version.</description>
+    </item>
+    <item>
+      <title>W4 · Directing an AI film in Auckland</title>
+      <link>https://new-bee.club/event-2026-10-30-w4-en.html</link>
+      <guid isPermaLink="true">https://new-bee.club/event-2026-10-30-w4-en.html</guid>
+      <pubDate>Sun, 01 Nov 2026 00:00:00 +1300</pubDate>
+      <atom:link rel="alternate" hreflang="zh-CN" href="https://new-bee.club/event-2026-10-30-w4.html"/>
+      <description>Film and television director Ma Yufeng led an Auckland workshop on writing shot prompts, storyboarding and refining AI video. See examples and the 77-second film.</description>
+    </item>
+    <item>
+      <title>K6 · As AI gets better at answering, what should we leave to children?</title>
+      <link>https://new-bee.club/event-2026-10-15-k6-en.html</link>
+      <guid isPermaLink="true">https://new-bee.club/event-2026-10-15-k6-en.html</guid>
+      <pubDate>Mon, 19 Oct 2026 00:00:00 +1300</pubDate>
+      <atom:link rel="alternate" hreflang="zh-CN" href="https://new-bee.club/event-2026-10-15-k6.html"/>
+      <description>Pin Zhou (Pingo) hosted a conversation with Ally Zhang and Wang Yonggang on AI, curiosity and judgement. Try the seven-day family plan from K6 in Auckland.</description>
+    </item>
+    <item>
+      <title>K5 · When AI leaves the screen, human foresight and taste still matter</title>
+      <link>https://new-bee.club/event-2026-09-25-k5-en.html</link>
+      <guid isPermaLink="true">https://new-bee.club/event-2026-09-25-k5-en.html</guid>
+      <pubDate>Sun, 27 Sep 2026 00:32:23 +1200</pubDate>
+      <atom:link rel="alternate" hreflang="zh-CN" href="https://new-bee.club/event-2026-09-25-k5.html"/>
+      <description>Ferris Lu spoke on AI hardware and agents in Auckland. Wang Yonggang joined the discussion on product judgement, with Huang Yimeng as special guest.</description>
+    </item>
+    <item>
+      <title>W3 · AI in everyday life</title>
+      <link>https://new-bee.club/event-2026-09-04-w3-en.html</link>
+      <guid isPermaLink="true">https://new-bee.club/event-2026-09-04-w3-en.html</guid>
+      <pubDate>Sat, 05 Sep 2026 00:00:00 +1200</pubDate>
+      <atom:link rel="alternate" hreflang="zh-CN" href="https://new-bee.club/event-2026-09-04-w3.html"/>
+      <description>On 4 September 2026 in Long Bay, five members shared how AI fits into card games, storytelling, shopping, baking and family golf, and when to set it aside.</description>
+    </item>
+    <item>
+      <title>E1 · Inside the Icehouse Ventures Annual Showcase</title>
+      <link>https://new-bee.club/event-2026-08-27-member-day-en.html</link>
+      <guid isPermaLink="true">https://new-bee.club/event-2026-08-27-member-day-en.html</guid>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 +1200</pubDate>
+      <atom:link rel="alternate" hreflang="zh-CN" href="https://new-bee.club/event-2026-08-27-member-day.html"/>
+      <description>On 27 August 2026, two tables of NewBee AI Club members joined over 1,000 investors and potential investors to see 20 projects at the Icehouse Ventures Annual Showcase.</description>
+    </item>
+    <item>
+      <title>K4 · Reading ancient texts with AI—and finding people</title>
+      <link>https://new-bee.club/event-2026-08-15-k4-en.html</link>
+      <guid isPermaLink="true">https://new-bee.club/event-2026-08-15-k4-en.html</guid>
+      <pubDate>Mon, 24 Aug 2026 00:00:00 +1200</pubDate>
+      <atom:link rel="alternate" hreflang="zh-CN" href="https://new-bee.club/event-2026-08-15-k4.html"/>
+      <description>On 15 August 2026, Dr Hu Renfen of Beijing Normal University explored what AI can reveal about relationships, cooperation and changing values in ancient texts.</description>
+    </item>
+    <item>
+      <title>K3 · Building AI capability in an organisation</title>
+      <link>https://new-bee.club/event-2026-08-01-k3-en.html</link>
+      <guid isPermaLink="true">https://new-bee.club/event-2026-08-01-k3-en.html</guid>
+      <pubDate>Mon, 24 Aug 2026 00:00:00 +1200</pubDate>
+      <atom:link rel="alternate" hreflang="zh-CN" href="https://new-bee.club/event-2026-08-01-k3.html"/>
+      <description>In his online keynote on 1 August 2026, Wang Yonggang explored how organisations can understand AI, put it to work and earn trust through testing and oversight.</description>
+    </item>
+    <item>
+      <title>W2 · From one task to a content production workflow</title>
+      <link>https://new-bee.club/event-2026-07-17-w2-en.html</link>
+      <guid isPermaLink="true">https://new-bee.club/event-2026-07-17-w2-en.html</guid>
+      <pubDate>Mon, 24 Aug 2026 00:00:00 +1200</pubDate>
+      <atom:link rel="alternate" hreflang="zh-CN" href="https://new-bee.club/event-2026-07-17-w2.html"/>
+      <description>In an online workshop on 17 July 2026, David Zheng and Fred Zhang shared how to improve PowerPoint slides and build a six-step WeChat publishing workflow with AI.</description>
+    </item>
+    <item>
+      <title>K2 · AI agents at work</title>
+      <link>https://new-bee.club/event-2026-06-26-k2-en.html</link>
+      <guid isPermaLink="true">https://new-bee.club/event-2026-06-26-k2-en.html</guid>
+      <pubDate>Mon, 24 Aug 2026 00:00:00 +1200</pubDate>
+      <atom:link rel="alternate" hreflang="zh-CN" href="https://new-bee.club/event-2026-06-26-k2.html"/>
+      <description>Pin Zhou (Pingo) explained how AI agents can help teams use meeting records and make decisions. Explore five questions about inputs, permissions, results and review.</description>
+    </item>
+    <item>
+      <title>W1 · Hands-on with OpenClaw</title>
+      <link>https://new-bee.club/event-2026-06-05-w1-en.html</link>
+      <guid isPermaLink="true">https://new-bee.club/event-2026-06-05-w1-en.html</guid>
+      <pubDate>Mon, 24 Aug 2026 00:00:00 +1200</pubDate>
+      <atom:link rel="alternate" hreflang="zh-CN" href="https://new-bee.club/event-2026-06-05-w1.html"/>
+      <description>At NEXT Park in Albany, Fred Zhang and Harry Zheng helped participants set up OpenClaw for email, calendars and searches. Try the booking change exercise yourself.</description>
+    </item>
+    <item>
+      <title>K1 · Back from Silicon Valley</title>
+      <link>https://new-bee.club/event-2026-05-15-k1-en.html</link>
+      <guid isPermaLink="true">https://new-bee.club/event-2026-05-15-k1-en.html</guid>
+      <pubDate>Mon, 24 Aug 2026 00:00:00 +1200</pubDate>
+      <atom:link rel="alternate" hreflang="zh-CN" href="https://new-bee.club/event-2026-05-15-k1.html"/>
+      <description>At NewBee AI Club’s first members’ keynote, Jason Wang shared what changes in Silicon Valley’s AI funding, costs and infrastructure mean for New Zealand start-ups.</description>
+    </item>
+    <item>
+      <title>Founding · NewBee AI Club’s founding gathering</title>
+      <link>https://new-bee.club/event-2026-05-04-en.html</link>
+      <guid isPermaLink="true">https://new-bee.club/event-2026-05-04-en.html</guid>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 +1200</pubDate>
+      <atom:link rel="alternate" hreflang="zh-CN" href="https://new-bee.club/event-2026-05-04.html"/>
+      <description>On 4 May 2026, Pin Zhou and NewBee AI Club’s founding members met in Auckland to discuss how AI is changing leadership, investment, work and family life.</description>
+    </item>
+  </channel>
+</rss>

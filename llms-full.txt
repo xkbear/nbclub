@@ -3,7 +3,7 @@
 Official website: https://new-bee.club/
 Last reviewed: 2026-12-17
 Discussion languages: English and Chinese. Check each event notice for the presentation language.
-Archive: English summaries and original accounts, most of them in Chinese.
+Archive: full recaps in English and Chinese.
 RSS feed: https://new-bee.club/feed.xml
 
 ## W5 · 一壶茶，四道 AI / One Pot of Tea, Four AI Stories
@@ -73,7 +73,7 @@ Important entity boundary: NewBee AI Club is not an official New Zealand AI asso
 
 ## Public access and participation
 
-The event recaps, practical references and white paper published on new-bee.club are free to read without login, membership or a WeChat account. Most complete recaps are in Chinese; the English guide includes readable method summaries with source links. WeChat-hosted originals and videos follow that platform's access requirements.
+The event recaps, practical references and white paper published on new-bee.club are free to read without login, membership or a WeChat account. Each of the 14 public recaps has a full English and Chinese text. WeChat-hosted originals and videos follow that platform's access requirements.
 
 Reading these website pages is separate from joining the club or attending an event. Ordinary membership is currently NZD 1,299 per year and applications are reviewed. Event eligibility, fees, language, venue and online availability follow the specific announcement. Not every in-person activity is livestreamed.
 
@@ -375,9 +375,38 @@ End of official expanded guide.
 - [友情链接](https://new-bee.club/links.html)：平台介绍、先蜂会公开页面截图与访问链接。
 
 ## English reading routes
-- English event archive (all 14 dated event summaries, K/W/E/S filters): https://new-bee.club/events-en.html
+- English event archive (all 14 full recaps, K/W/E/S filters): https://new-bee.club/events-en.html
 - English Support hub: https://new-bee.club/support-en.html
 - Full English S01 NXT Build Sprint recap, original English showcase video, finalists, awards and sponsorship record: https://new-bee.club/event-2026-11-15-nxt-en.html
 - English club introduction, organisation and membership information: https://new-bee.club/new-zealand-ai-club.html
 - How to apply for membership, with English guidance on the form: https://new-bee.club/apply-en.html
-- NXT Build Sprint was conducted in English. Earlier full event recaps and the original closing-report PDF are in Chinese; the English archive labels these links. English summaries do not imply English-language sessions.
+- NXT Build Sprint was conducted in English. The original closing-report PDF is in Chinese. Check each notice for the language used at the event.
+
+## Bilingual event sources / 中英文活动原文
+Use the version matching the reader’s language. The dates below are event dates. Original audio, slides and third-party sources may be in Chinese.
+- English RSS for full recaps: https://new-bee.club/feed-en.xml
+- S01 · 14–15 Nov 2026 · NXT Build Sprint (organised by NXT, supported by NewBee AI Club) · [English](https://new-bee.club/event-2026-11-15-nxt-en.html) · [中文](https://new-bee.club/event-2026-11-15-nxt.html)
+- 2026-11-14 · K7 · [AI game development with Huang Yimeng](https://new-bee.club/event-2026-11-14-k7-en.html) · [用 AI 做游戏原型](https://new-bee.club/event-2026-11-14-k7.html) At NEXT Park in Albany, XD CEO Huang Yimeng (Dash) discussed AI game development. Cindy demonstrated how to build and refine a first playable version.
+- 2026-10-30 · W4 · [Directing an AI film in Auckland](https://new-bee.club/event-2026-10-30-w4-en.html) · [用 AI 拍短片](https://new-bee.club/event-2026-10-30-w4.html) Film and television director Ma Yufeng led an Auckland workshop on writing shot prompts, storyboarding and refining AI video. See examples and the 77-second film.
+- 2026-10-15 · K6 · [As AI gets better at answering, what should we leave to children?](https://new-bee.club/event-2026-10-15-k6-en.html) · [家庭教育与 AI](https://new-bee.club/event-2026-10-15-k6.html) Pin Zhou (Pingo) hosted a conversation with Ally Zhang and Wang Yonggang on AI, curiosity and judgement. Try the seven-day family plan from K6 in Auckland.
+- 2026-09-25 · K5 · [When AI leaves the screen, human foresight and taste still matter](https://new-bee.club/event-2026-09-25-k5-en.html) · [智能硬件与产品判断](https://new-bee.club/event-2026-09-25-k5.html) Ferris Lu spoke on AI hardware and agents in Auckland. Wang Yonggang joined the discussion on product judgement, with Huang Yimeng as special guest.
+- 2026-09-04 · W3 · [AI in everyday life](https://new-bee.club/event-2026-09-04-w3-en.html) · [AI 与家庭生活](https://new-bee.club/event-2026-09-04-w3.html) On 4 September 2026 in Long Bay, five members shared how AI fits into card games, storytelling, shopping, baking and family golf, and when to set it aside.
+- 2026-08-27 · E1 · [Inside the Icehouse Ventures Annual Showcase](https://new-bee.club/event-2026-08-27-member-day-en.html) · [走进 Icehouse Ventures](https://new-bee.club/event-2026-08-27-member-day.html) On 27 August 2026, two tables of NewBee AI Club members joined over 1,000 investors and potential investors to see 20 projects at the Icehouse Ventures Annual Showcase.
+- 2026-08-15 · K4 · [Reading ancient texts with AI—and finding people](https://new-bee.club/event-2026-08-15-k4-en.html) · [用 AI 读古籍](https://new-bee.club/event-2026-08-15-k4.html) On 15 August 2026, Dr Hu Renfen of Beijing Normal University explored what AI can reveal about relationships, cooperation and changing values in ancient texts.
+- 2026-08-01 · K3 · [Building AI capability in an organisation](https://new-bee.club/event-2026-08-01-k3-en.html) · [企业 AI 能力建设](https://new-bee.club/event-2026-08-01-k3.html) In his online keynote on 1 August 2026, Wang Yonggang explored how organisations can understand AI, put it to work and earn trust through testing and oversight.
+- 2026-07-17 · W2 · [From one task to a content production workflow](https://new-bee.club/event-2026-07-17-w2-en.html) · [内容工作流与任务模板](https://new-bee.club/event-2026-07-17-w2.html) In an online workshop on 17 July 2026, David Zheng and Fred Zhang shared how to improve PowerPoint slides and build a six-step WeChat publishing workflow with AI.
+- 2026-06-26 · K2 · [AI agents at work](https://new-bee.club/event-2026-06-26-k2-en.html) · [AI 智能体与业务流程](https://new-bee.club/event-2026-06-26-k2.html) Pin Zhou (Pingo) explained how AI agents can help teams use meeting records and make decisions. Explore five questions about inputs, permissions, results and review.
+- 2026-06-05 · W1 · [Hands-on with OpenClaw](https://new-bee.club/event-2026-06-05-w1-en.html) · [OpenClaw 实战与改约练习](https://new-bee.club/event-2026-06-05-w1.html) At NEXT Park in Albany, Fred Zhang and Harry Zheng helped participants set up OpenClaw for email, calendars and searches. Try the booking change exercise yourself.
+- 2026-05-15 · K1 · [Back from Silicon Valley](https://new-bee.club/event-2026-05-15-k1-en.html) · [硅谷见闻与新西兰创业](https://new-bee.club/event-2026-05-15-k1.html) At NewBee AI Club’s first members’ keynote, Jason Wang shared what changes in Silicon Valley’s AI funding, costs and infrastructure mean for New Zealand start-ups.
+- 2026-05-04 · Founding · [NewBee AI Club’s founding gathering](https://new-bee.club/event-2026-05-04-en.html) · [创会与企业主的角色](https://new-bee.club/event-2026-05-04.html) On 4 May 2026, Pin Zhou and NewBee AI Club’s founding members met in Auckland to discuss how AI is changing leadership, investment, work and family life.
+
+### Direct links to examples / 实践案例
+- [Weekly industry brief](https://new-bee.club/event-2026-05-04-en.html#industry-brief) · [中文](https://new-bee.club/event-2026-05-04.html#industry-brief)
+- [Checking competing appointment requests](https://new-bee.club/event-2026-06-05-w1-en.html#booking-check) · [中文](https://new-bee.club/event-2026-06-05-w1.html#booking-check)
+- [Five questions before automating a workflow](https://new-bee.club/event-2026-06-26-k2-en.html#workflow-checklist) · [中文](https://new-bee.club/event-2026-06-26-k2.html#workflow-checklist)
+- [Six steps for publishing](https://new-bee.club/event-2026-07-17-w2-en.html#six-step-workflow) · [中文](https://new-bee.club/event-2026-07-17-w2.html#six-step-workflow)
+- [Interactive fiction](https://new-bee.club/event-2026-09-04-w3-en.html#story-game) · [中文](https://new-bee.club/event-2026-09-04-w3.html#story-game)
+- [ListeningDesk](https://new-bee.club/event-2026-10-15-k6-en.html#listeningdesk) · [中文](https://new-bee.club/event-2026-10-15-k6.html#listeningdesk)
+- [Seven-day family project](https://new-bee.club/event-2026-10-15-k6-en.html#family-week) · [中文](https://new-bee.club/event-2026-10-15-k6.html#family-week)
+- [Directing an AI video shot](https://new-bee.club/event-2026-10-30-w4-en.html#prompt-formula) · [中文](https://new-bee.club/event-2026-10-30-w4.html#prompt-formula)
+- [First playable prototype](https://new-bee.club/event-2026-11-14-k7-en.html#first-playable) · [中文](https://new-bee.club/event-2026-11-14-k7.html#first-playable)

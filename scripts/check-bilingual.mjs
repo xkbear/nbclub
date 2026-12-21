@@ -11,6 +11,11 @@ const pairs = [
   ['event-2026-11-15-nxt.html', 'event-2026-11-15-nxt-en.html']
 ];
 const pages = [...read('sitemap.xml').matchAll(/<loc>https:\/\/new-bee.club\/([^<]*)<\/loc>/g)].map(m=>m[1] || 'index.html');
+const recaps = [...read('events.html').matchAll(/<article class="story-card"[^>]*>\s*<a href="(event-[^"]+\.html)"/g)].map(m => m[1]);
+assert.equal(new Set(recaps).size, 14, 'public recap count');
+for (const zh of recaps) {
+  if (!pairs.some(([file]) => file === zh)) pairs.push([zh, zh.replace('.html', '-en.html')]);
+}
 for (const file of pages) {
   const html = read(file), english = html.includes('<html lang="en-NZ"');
   // In bilingual event programmes the illustration and scannable QR may be shared,
@@ -47,7 +52,41 @@ for(const [type,count] of Object.entries({keynote:7,workshop:4,member:1,support:
   assert.equal([...archive.matchAll(new RegExp('data-category="' + type + '"','g'))].length,count,type);
 }
 for(const card of archive.match(/<article class="story-card" data-category="keynote">[\s\S]*?<\/article>/g)) assert(card.includes('class="story-speaker">Speaker:'));
-assert(archive.includes('Read recap (Chinese)'));
+assert(!archive.includes('Read recap (Chinese)'));
+const origin = 'https://new-bee.club/';
+const translated = recaps.map(f => f.replace('.html', '-en.html'));
+const englishCards = [...archive.matchAll(/<article class="story-card"[^>]*>\s*<a href="(event-[^"]+\.html)"/g)].map(m => m[1]);
+assert.deepEqual(englishCards, translated, 'English cards should open complete English recaps in date order');
+const collection = JSON.parse(archive.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+assert.deepEqual(collection.mainEntity.itemListElement.map(x => x.url), translated.map(file => origin + file));
+const feed = read('feed-en.xml');
+assert.equal((feed.match(/<item>/g) ?? []).length, recaps.length);
+const article = html => html.match(/<main\b[\s\S]*?<\/main>/)[0];
+const resources = html => [...html.matchAll(/(?:src|srcset|poster|id)="([^"]+)"|href="((?:assets\/|docs\/|https:\/\/mp\.weixin\.qq\.com\/)[^"]+)"/g)].map(m => m[1] || m[2]);
+const structure = html => [...html.matchAll(/<(p|li|h[1-6]|video|figure|figcaption|img|blockquote|td|textarea|tr|a)\b/g)].map(m => m[1]);
+for (const [index, zh] of recaps.entries()) {
+  const en = translated[index], html = read(en);
+  assert(pages.includes(zh) && pages.includes(en), en + ': both versions in sitemap');
+  assert(!/<meta name="robots"[^>]+noindex/i.test(html), en);
+  assert(feed.includes('<link>' + origin + en + '</link>'), en + ': missing RSS item');
+  for (const file of ['llms.txt','llms-full.txt']) assert(read(file).includes(origin + en), file + ': ' + en);
+  if (en.endsWith('-nxt-en.html')) continue; // Distinct bilingual media, tested below.
+  const english = article(html), original = article(read(zh));
+  assert.deepEqual(structure(english), structure(original), en + ': align sections, captions and paragraphs');
+  assert.deepEqual(resources(english), resources(original), en + ': retain media, anchors and primary sources');
+  assert(!/[\u3400-\u9fff]/.test(english.replace(/<[^>]+>/g,'')), en + ': untranslated text');
+  assert(!/href="event-[^"]*(?<!-en)\.html/.test(english), en + ': use translated related stories');
+  for (const [f, target, key, language] of [[zh,en,'workTranslation','zh-CN'],[en,zh,'translationOfWork','en-NZ']]) {
+    const html = read(f);
+    const post = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1])).find(x => x['@type'] === 'BlogPosting');
+    assert.equal(post.inLanguage, language, f);
+    assert.equal(post[key]['@id'], origin + target + '#article', f);
+    assert.equal(post.mainEntityOfPage, origin + f, f);
+    assert(html.includes('class="mobile-secondary" href="' + target + '"'), f);
+    for (const [,link,id] of article(html).matchAll(/href="([^"#]*\.html)?#([^"]+)"/g))
+      assert(read(link || f).includes('id="' + id + '"'), f + ': broken section ' + id);
+  }
+}
 assert(archive.includes('event-2026-11-15-nxt-en.html'));
 const detail=read('event-2026-11-15-nxt-en.html');
 for(const phrase of ['55:52','NZ$300','NZ$325','NZ$700','has not verified individual payments','original English audio','Chinese PDF','replay.m3u8']) assert(detail.includes(phrase),phrase);
@@ -71,4 +110,4 @@ for (const lang of ['en-NZ', 'zh-CN']) {
   assert.equal(button.textContent, lang==='en-NZ' ? '↻ Retry playback' : '↻ 重试播放');
   assert(status.textContent.includes(lang==='en-NZ' ? 'Playback failed' : '播放遇到问题'));
 }
-console.log(`BILINGUAL CHECK PASSED: ${pages.length} public navigation routes, reciprocal language pairs, 14 summaries, speaker credits, complete S01 content and safe shared video.`);
+console.log(`BILINGUAL CHECK PASSED: ${pages.length} public navigation routes, reciprocal language pairs, 14 full recaps, English feed, matching sections and media, speaker credits, complete S01 content and safe shared video.`);

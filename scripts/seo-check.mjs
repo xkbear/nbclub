@@ -43,6 +43,12 @@ const pages = [
   "event-2026-10-30-w4.html",
   "event-2026-11-14-k7.html"
 ];
+// Keep all public event translations in the full link and metadata checks.
+for (const file of [...pages]) {
+  if (!file.startsWith("event-") || file.endsWith("-en.html")) continue;
+  const translation = file.replace(".html", "-en.html");
+  if (!pages.includes(translation)) pages.push(translation);
+}
 
 const failures = [];
 const warnings = [];
@@ -163,7 +169,7 @@ for (const file of pages) {
     }
   }
 
-  if (/^event-.*-k\d+\.html$/.test(file)) {
+  if (/^event-.*-k\d+(?:-en)?\.html$/.test(file)) {
     const event = schemas.find(schema => [schema["@type"]].flat().includes("Event"));
     const speakers = [event?.performer ?? []].flat();
     const header = body.match(/<header\b[^>]*class="article-head"[^>]*>[\s\S]*?<\/header>/i)?.[0] ?? "";

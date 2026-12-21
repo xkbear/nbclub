@@ -1,0 +1,20 @@
+/* Long English headings and captions on translated event pages only. */
+.article-head, .article-body, .story-pagination > a, .event-guests dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.article .article-head h1 {font-size:clamp(2rem,4vw,3.5rem);line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+.article .article-head .deck {text-wrap:pretty}
+.article .article-body p, .article .article-body li {text-wrap:pretty}
+.article .article-body h2 {line-height:1.24;text-wrap:balance}
+.article .source .button, .article .download a {height:auto;min-height:44px;white-space:normal;text-align:center;line-height:1.4;padding-block:12px}
+.article .event-film figcaption {flex-wrap:wrap;gap:.5rem}
+.article .event-guests span {line-height:1.4}
+.story-pagination {grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px) {
+  .article .article-head h1 {font-size:clamp(1.85rem,7.8vw,2.3rem)}
+  .article .article-head h1 br {display:none}
+  .article .article-body h2 {font-size:1.5rem}
+  .article .article-body .takeaway {font-size:1.18rem;line-height:1.5}
+  .article .event-guests > div {flex-wrap:wrap}
+}
