@@ -349,6 +349,22 @@ for (const required of ["feed.xml", "llms.txt", "llms-full.txt", "robots.txt", "
   if (!existsSync(join(root, required))) fail(required, "file is missing");
 }
 
+// The sitemap protocol places extension elements after all core URL fields.
+for (const [, block] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const location = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
+  const order = ["loc", "lastmod", "changefreq", "priority"];
+  let last = -1;
+  for (const [, tag] of block.matchAll(/<([a-z][\w.-]*(?::[\w.-]+)?)\b/gi)) {
+    if (tag.includes(":")) {
+      last = order.length;
+    } else {
+      const rank = order.indexOf(tag);
+      if (rank <= last) fail("sitemap.xml", 'invalid field order for ' + location + ' at ' + tag);
+      last = rank;
+    }
+  }
+}
+
 if (existsSync(join(root, "sitemap-pages.xml"))) {
   const pageSitemap = readFileSync(join(root, "sitemap-pages.xml"), "utf8");
   const pageEntries = source => [...source.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => ({
