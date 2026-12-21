@@ -59,6 +59,14 @@ const englishCards = [...archive.matchAll(/<article class="story-card"[^>]*>\s*<
 assert.deepEqual(englishCards, translated, 'English cards should open complete English recaps in date order');
 const collection = JSON.parse(archive.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 assert.deepEqual(collection.mainEntity.itemListElement.map(x => x.url), translated.map(file => origin + file));
+for (const [page, targets] of [['events.html',translated],['events-en.html',recaps]]) {
+  const links = [...read(page).matchAll(/class="story-edition" href="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(links, targets, page + ': each card needs the same event in the other language');
+}
+const guide = read('new-zealand-ai-club.html').match(/<main\b[\s\S]*?<\/main>/)[0];
+for (const source of [...recaps, ...translated]) {
+  assert(guide.includes('href="' + source), 'missing bilingual event reference in guide: ' + source);
+}
 const feed = read('feed-en.xml');
 assert.equal((feed.match(/<item>/g) ?? []).length, recaps.length);
 const article = html => html.match(/<main\b[\s\S]*?<\/main>/)[0];

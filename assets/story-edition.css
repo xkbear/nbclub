@@ -1,0 +1,37 @@
+/* Archive and guide only. Keep the language choice outside the primary story link. */
+.archive-grid .story-card:not([hidden]), .event-editions {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.archive-grid .story-card > a:first-child, .event-editions > .event {
+  height:auto;
+  flex:1;
+}
+.event-editions {
+  border-radius:22px;
+  background:var(--surface);
+  overflow:hidden;
+}
+.event-editions > .event {border-radius:0}
+.archive-grid .story-card > .story-edition, .event-editions > .story-edition {
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 26px;
+  height:auto;
+  min-height:46px;
+  border-top:1px solid var(--line);
+  color:var(--ink);
+  font-size:14px;
+  font-weight:500;
+}
+.story-edition:hover, .story-edition:focus-visible {
+  color:var(--blue);
+  background:var(--control);
+}
+.story-edition:focus-visible {outline:2px solid var(--blue);outline-offset:-3px}
+@media (max-width:540px) {
+  .archive-grid .story-card > .story-edition, .event-editions > .story-edition {padding-inline:22px}
+}
