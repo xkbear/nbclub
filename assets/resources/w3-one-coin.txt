@@ -1,0 +1,67 @@
+NewBee AI Club · 先蜂会  |  W3  |  2026-12-22
+把 A 和 B 分别剪下或抄到两张纸上，只读选中的那一张。
+Cut out A and B or copy them onto separate cards. Read only the chosen card.
+
+只有一枚硬币，你会怎么找船？
+
+受 Michael 分享的启发，先蜂会另外写了这个小故事。邀请一位家人来玩，第一轮只打开一个选项。用纸笔也能玩。
+
+码头起雾了。船长留了张字条，上面写着“带着蓝色的箱子来找我”。你只剩一枚硬币，够打一通电话，或者用一次望远镜。
+
+- - - - - - - - - - - - - - - - - -
+A  打电话给船长
+“认准帆上那只红色的鸟！”一声汽笛盖住了船长接下来的话。你放下听筒，望向雾里的几排桅杆。
+- - - - - - - - - - - - - - - - - -
+
+- - - - - - - - - - - - - - - - - -
+B  用望远镜看码头
+雾短暂地散开了。七号码头有人举着“蓝箱子在这里上船”的牌子。那里并排停着三艘船。
+- - - - - - - - - - - - - - - - - -
+
+先别揭晓另一条线索。 问问玩家，“你现在知道了什么？下一步打算怎么办？”记下回答，交换角色，再试另一个选项。
+
+让 AI 接着写两句。 给 AI 看开场和选中的一段，再问它，“硬币已经用掉了。请根据我看到或听到的线索，用两句话写出下一步。把最后的决定留给我。”
+
+玩家的选择 ______
+已知线索 ______
+还缺什么信息 ______
+AI 自己补了什么 ______
+只改一句 ______
+下一位玩家怎么做 ______
+
+怎样判断续写有没有问题？ 打电话的人知道帆的标志，没听到码头号。用望远镜的人知道去哪座码头，还认不出船。若两条路都直接上了同一艘船，找出 AI 偷偷补上的信息，改掉那一句，再请人试玩。
+
+https://new-bee.club/event-2026-09-04-w3.html#one-coin
+
+——————————
+
+One coin left. How will you find the boat?
+
+Michael’s story inspired us to write this short adventure for you to try at home. Invite someone to play and ask them to open just one option first. You can also play on paper.
+
+Fog rolls into the harbour. The skipper has left you a note. “Meet me on board with the blue suitcase.” You have one coin, enough for a phone call or a look through the telescope.
+
+- - - - - - - - - - - - - - - - - -
+A  Call the skipper
+“Look for the red bird on the sail!” A ship’s horn drowns out the rest. You hang up and look across the rows of masts in the fog.
+- - - - - - - - - - - - - - - - - -
+
+- - - - - - - - - - - - - - - - - -
+B  Look through the telescope
+The fog lifts for a moment. Someone on Pier 7 holds up a sign that reads “Blue suitcase boards here”. Three boats are moored side by side.
+- - - - - - - - - - - - - - - - - -
+
+Keep the other clue hidden. Ask the player, “What do you know now? What would you do next?” Write down the answer. Swap roles and try the other option.
+
+Ask AI for two more sentences. Give it the opening and only the branch you chose, then ask, “I’ve spent my coin. Write two sentences about what happens next using only what I’ve seen or heard. Leave the final decision to me.”
+
+Player’s choice ______
+Clue they have ______
+What is still unknown? ______
+What did AI invent? ______
+One line to change ______
+What did the next player do? ______
+
+How can you tell if the story works? The caller knows the mark on the sail but hasn’t heard the pier number. The telescope reveals the pier but leaves three boats to choose from. If both players board the right boat straight away, find the line where AI slipped in a missing clue. Rewrite it and try again with another player.
+
+https://new-bee.club/event-2026-09-04-w3-en.html#one-coin

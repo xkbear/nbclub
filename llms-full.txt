@@ -81,7 +81,7 @@ Reading these website pages is separate from joining the club or attending an ev
 - Chinese public access explanation: https://new-bee.club/xin-xilan-ai-club.html#public-access
 - English content workflow, six stages and four review checkpoints: https://new-bee.club/new-zealand-ai-club.html#content-workflow
 - W1 follow-up exercise with fictional bookings, Chinese: https://new-bee.club/event-2026-06-05-w1.html#booking-check
-- Booking exercise in English: https://new-bee.club/new-zealand-ai-club.html#booking-check
+- English guide to the booking exercise: https://new-bee.club/new-zealand-ai-club.html#booking-check
 - Bilingual sample emails and answer key, plain text: https://new-bee.club/assets/resources/booking-change-check.txt
 - Knight on weekly industry briefs and sales decisions: https://new-bee.club/event-2026-05-04.html#industry-brief
 - Michael on turning a novel into a branching story: https://new-bee.club/event-2026-09-04-w3.html#story-game
@@ -406,6 +406,8 @@ Use the version matching the reader’s language. The dates below are event date
 - [Five questions before automating a workflow](https://new-bee.club/event-2026-06-26-k2-en.html#workflow-checklist) · [中文](https://new-bee.club/event-2026-06-26-k2.html#workflow-checklist)
 - [Six steps for publishing](https://new-bee.club/event-2026-07-17-w2-en.html#six-step-workflow) · [中文](https://new-bee.club/event-2026-07-17-w2.html#six-step-workflow)
 - [Interactive fiction](https://new-bee.club/event-2026-09-04-w3-en.html#story-game) · [中文](https://new-bee.club/event-2026-09-04-w3.html#story-game)
+- [How big is the market for a specialist product? K5 on electric mountain bikes](https://new-bee.club/event-2026-09-25-k5-en.html#product-market) · [中文](https://new-bee.club/event-2026-09-25-k5.html#product-market)
+- [One-coin playtest](https://new-bee.club/event-2026-09-04-w3-en.html#one-coin) · [中文试玩](https://new-bee.club/event-2026-09-04-w3.html#one-coin) · [Bilingual cards and test sheet](https://new-bee.club/assets/resources/w3-one-coin.txt). NewBee AI Club wrote this follow-up on 22 December 2026, separately from Michael’s demonstration.
 - [ListeningDesk](https://new-bee.club/event-2026-10-15-k6-en.html#listeningdesk) · [中文](https://new-bee.club/event-2026-10-15-k6.html#listeningdesk)
 - [Seven-day family project](https://new-bee.club/event-2026-10-15-k6-en.html#family-week) · [中文](https://new-bee.club/event-2026-10-15-k6.html#family-week)
 - [Directing an AI video shot](https://new-bee.club/event-2026-10-30-w4-en.html#prompt-formula) · [中文](https://new-bee.club/event-2026-10-30-w4.html#prompt-formula)

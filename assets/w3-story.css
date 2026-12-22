@@ -1,0 +1,34 @@
+/* A paper-style playtest inside the W3 recap. */
+.article-body .story-trial {
+  margin: 2.5rem 0;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--line-strong);
+  border-radius: 1.25rem;
+  background: var(--card);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.article-body .story-trial h2 { margin: .5rem 0 1rem; }
+.article-body .story-trial .trial-date {
+  font-size: .875rem;
+  line-height: 1.55;
+  margin: 0;
+  color: var(--muted);
+}
+.article-body .story-trial .trial-scene {
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--blue);
+  color: var(--ink);
+}
+.story-trial details { background: var(--surface); border-radius: .75rem; }
+.story-trial details + details { margin-top: .5rem; }
+.story-trial summary {
+  cursor: pointer;
+  padding: 1rem;
+  color: var(--accent);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.story-trial summary:focus-visible { outline: 2px solid var(--accent); border-radius: .75rem; }
+.article-body .story-trial details p { margin: 0; padding: 0 1rem 1rem; }
+.article-body .story-trial > p:last-child { margin-bottom: 0; }

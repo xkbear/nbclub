@@ -83,7 +83,26 @@ for (const [index, zh] of recaps.entries()) {
   assert.deepEqual(structure(english), structure(original), en + ': align sections, captions and paragraphs');
   assert.deepEqual(resources(english), resources(original), en + ': retain media, anchors and primary sources');
   assert(!/[\u3400-\u9fff]/.test(english.replace(/<[^>]+>/g,'')), en + ': untranslated text');
-  assert(!/href="event-[^"]*(?<!-en)\.html/.test(english), en + ': use translated related stories');
+  // A language switch must point at the same passage. Related reading stays in-language.
+  for (const [body, target, locale] of [[english, zh, 'zh-CN'], [original, en, 'en-NZ']]) {
+    for (const [tag, href] of body.matchAll(/<a\b[^>]*href="(event-[^"]+)"[^>]*>/g)) {
+      const [file, id] = href.split('#');
+      const switchLink = tag.includes('edition-section');
+      if (switchLink) {
+        assert.equal(file, target, tag);
+        assert(tag.includes('hreflang="' + locale + '"'), tag);
+        assert(id && body.includes('id="' + id + '"') && article(read(target)).includes('id="' + id + '"'), tag);
+      } else {
+        assert.equal(file.endsWith('-en.html'), body === english, 'Wrong related edition: ' + tag);
+      }
+    }
+  }
+  const passages = [...original.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]).filter(id => id !== 'main');
+  if (passages.length) {
+    for (const source of [html, read(zh)]) {
+      assert(source.includes('<script src="assets/event-passage.js" defer></script>'), zh + ': missing section switch');
+    }
+  }
   for (const [f, target, key, language] of [[zh,en,'workTranslation','zh-CN'],[en,zh,'translationOfWork','en-NZ']]) {
     const html = read(f);
     const post = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1])).find(x => x['@type'] === 'BlogPosting');
@@ -117,5 +136,60 @@ for (const lang of ['en-NZ', 'zh-CN']) {
   handlers.error();
   assert.equal(button.textContent, lang==='en-NZ' ? '↻ Retry playback' : '↻ 重试播放');
   assert(status.textContent.includes(lang==='en-NZ' ? 'Playback failed' : '播放遇到问题'));
+}
+
+// Check the public examples at their actual, paired destinations.
+for (const [stem, id] of [['06-05-w1', 'booking-check'], ['07-17-w2', 'practice-brief'],
+                          ['09-04-w3', 'one-coin'], ['10-15-k6', 'family-week']]) {
+  for (const suffix of ['', '-en']) {
+    const file = 'event-2026-' + stem + suffix + '.html';
+    const other = 'event-2026-' + stem + (suffix ? '' : '-en') + '.html';
+    assert(article(read(file)).includes('href="' + other + '#' + id + '"'), file + ': direct translated practice');
+  }
+}
+for (const suffix of ['', '-en']) {
+  const file = 'event-2026-09-04-w3' + suffix + '.html';
+  const body = article(read(file));
+  assert.equal((body.match(/<details name="one-coin">/g) || []).length, 2);
+  const worksheet = 'assets/resources/w3-one-coin.txt';
+  const lesson = origin + file + '#one-coin';
+  assert(body.includes('href="' + worksheet + '" download'));
+  assert(read(worksheet).includes(lesson));
+  for (const index of ['llms.txt', 'llms-full.txt']) assert(read(index).includes(lesson));
+  const post = [...read(file).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(m => JSON.parse(m[1])).find(x => x['@type'] === 'BlogPosting');
+  assert.equal(post.hasPart.url, lesson);
+  assert.equal(post.hasPart.encoding.contentUrl, origin + worksheet);
+  assert(article(read('event-2026-12-18-w5' + suffix + '.html')).includes('event-2026-06-05-w1' + suffix + '.html#booking-check'));
+  assert(article(read('event-2026-11-14-k7' + suffix + '.html')).includes('event-2026-09-25-k5' + suffix + '.html#product-market'));
+}
+
+// Page links stay valid without JavaScript. The enhancement should only pass on real article anchors.
+{
+  const makeLink = href => ({
+    getAttribute: () => href,
+    setAttribute: (name, value) => { assert.equal(name, 'href'); href = value; }
+  });
+  const target = 'event-2026-09-04-w3-en.html';
+  const links = [makeLink(target), makeLink(target), makeLink(target), makeLink('events.html')];
+  const events = {};
+  const document = {
+    querySelector: () => links[0],
+    querySelectorAll: () => links,
+    getElementById: id => ['story-game', 'one-coin', 'nav'].includes(id)
+      ? {closest: selector => selector === 'main' && id !== 'nav'} : null
+  };
+  const location = {hash: '#story-game'};
+  runInNewContext(read('assets/event-passage.js'), {
+    document, location, addEventListener: (type, listener) => { events[type] = listener; }
+  });
+  for (const hash of ['#story-game', '#one-coin', '#missing', '#nav', '']) {
+    location.hash = hash;
+    events.hashchange();
+    for (const link of links.slice(0, 3)) {
+      assert.equal(link.getAttribute('href'), target + (['#one-coin', '#story-game'].includes(hash) ? hash : ''));
+    }
+    assert.equal(links[3].getAttribute('href'), 'events.html');
+  }
 }
 console.log(`BILINGUAL CHECK PASSED: ${pages.length} public navigation routes, reciprocal language pairs, 14 full recaps, English feed, matching sections and media, speaker credits, complete S01 content and safe shared video.`);
