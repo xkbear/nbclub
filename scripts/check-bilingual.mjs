@@ -83,6 +83,54 @@ for (const source of [...recaps, ...translated]) {
 const feed = read('feed-en.xml');
 assert.equal((feed.match(/<item>/g) ?? []).length, recaps.length);
 const article = html => html.match(/<main\b[\s\S]*?<\/main>/)[0];
+// The primary action takes a visitor to the form. The membership explainer is separate.
+for (const file of [...pages.filter(f => f.endsWith('-en.html') || f === 'new-zealand-ai-club.html'), 'event-2026-11-28-e2-en.html']) {
+  const html = read(file);
+  const action = html.match(/<a\b[^>]*class="nav-join"[^>]*>/)?.[0];
+  const href = action?.match(/href="([^"]+)"/)?.[1];
+  assert.equal(href, file === 'apply-en.html' ? '#application-form' : 'apply-en.html', file + ': English application route');
+}
+assert(read('apply-en.html').includes('id="application-form"'));
+
+const meetingSheet = 'assets/resources/k2-meeting-check.txt';
+const exercise = read(meetingSheet);
+const methods = [
+  ['event-2026-06-26-k2', ['workflow-checklist', 'meeting-check']],
+  ['event-2026-07-17-w2', ['six-step-workflow', 'human-checkpoints', 'practice-brief']],
+  ['event-2026-10-15-k6', ['family-week', 'five-questions']]
+];
+for (const [stem, ids] of methods) {
+  for (const suffix of ['.html', '-en.html']) {
+    const file = stem + suffix;
+    const source = read(file);
+    const body = article(source);
+    const head = body.match(/<header class="article-head">[\s\S]*?<\/header>/)?.[0];
+    for (const id of ids) {
+      assert(head?.includes('href="#' + id + '"'), file + ': no shortcut for ' + id);
+      assert.equal(body.split('id="' + id + '"').length, 2, file + ': non-unique or missing ' + id);
+      if (id !== 'practice-brief') {
+        for (const guide of ['llms.txt', 'llms-full.txt']) {
+          assert(read(guide).includes(origin + file + '#' + id), guide + ': ' + file + '#' + id);
+        }
+      }
+    }
+    if (!ids.includes('meeting-check')) continue;
+    const post = [...source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(m => JSON.parse(m[1])).find(item => item['@type'] === 'BlogPosting');
+    assert.equal(post.hasPart.url, origin + meetingSheet);
+    assert.deepEqual(post.hasPart.inLanguage, ['zh-CN', 'en-NZ']);
+    assert.equal(post.hasPart.encodingFormat, 'text/plain');
+    assert(exercise.includes(origin + file + '#meeting-check'));
+    assert(body.includes('href="' + meetingSheet + '" download'));
+    const guide = read(suffix === '.html' ? 'ai-enthusiasts-new-zealand.html' : 'new-zealand-ai-club.html');
+    assert(guide.includes('href="' + file + '#meeting-check"'));
+    assert(guide.includes('href="' + meetingSheet + '" download'));
+  }
+}
+for (const label of ['[A]', '[B]', '[C]', '核对单', '[Checks]', '待确认', 'unconfirmed']) {
+  assert(exercise.includes(label), 'Missing meeting check material ' + label);
+}
+
 const resources = html => [...html.matchAll(/(?:src|srcset|poster|id)="([^"]+)"|href="((?:assets\/|docs\/|https:\/\/mp\.weixin\.qq\.com\/)[^"]+)"/g)].map(m => m[1] || m[2]);
 const structure = html => [...html.matchAll(/<(p|li|h[1-6]|video|figure|figcaption|img|blockquote|td|textarea|tr|a)\b/g)].map(m => m[1]);
 for (const [index, zh] of recaps.entries()) {

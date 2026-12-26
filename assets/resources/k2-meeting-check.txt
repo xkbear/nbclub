@@ -1,0 +1,78 @@
+先蜂会 NewBee AI Club · K2
+从会议记录到跟进任务 / From meeting notes to an action item
+2026-12-27
+https://new-bee.club/event-2026-06-26-k2.html#meeting-check
+https://new-bee.club/event-2026-06-26-k2-en.html#meeting-check
+
+这份练习由先蜂会根据 K2 的业务流程五问另行设计。人物、需求和对话均为虚构。
+只把下方的练习输入交给 AI。保留核对单自己看。无需接入邮箱或任务系统。
+
+【练习输入】
+产品例会摘要
+[A] 销售说，客户希望周五前能把订单导出为 CSV。
+[B] 工程负责人说，先评估旧订单的兼容性，今天还不能给出上线日期。
+[C] 产品负责人小林说，我周五把评估进展回复给客户。
+
+请写一条内部待办草稿。列明负责人、要做的事、期限、尚未确定的事项和每个判断的
+证据编号。缺少依据的字段写“待确认”。只输出草稿，不发送消息，不创建任务。
+
+【我的草稿】
+负责人和依据  ______________________
+行动和依据    ______________________
+期限和依据    ______________________
+待确认事项    ______________________
+
+【核对单】
+1. 输入　[A] 是客户希望的交付时间。[B] 说明兼容性待评估，尚无上线日期。
+2. 判断　[C] 中承诺回复的是小林。小林应先核对评估进展和对客措辞。
+3. 权限　这次只读三条记录，只写草稿，无需访问客户资料或发送消息。
+4. 去向　草稿可写“小林周五向客户反馈 CSV 导出兼容性评估进展 [C]。
+   上线日期待确认 [B]。”人工核对通过后再由团队决定是否录入任务系统。
+5. 纠错　如果草稿写成“周五上线”或将交付指派给工程负责人，回查 [A] 和 [B]，
+   删掉无依据的承诺。记录修正后再检查一遍。
+
+【换一个条件再试】
+把 [C] 整行换成“产品负责人小林问，谁愿意周五回复客户？”
+这次没有人明确接下任务。负责人和回复期限均待确认，周五只是一项提议。
+
+----------------------------------------------------------------
+
+NewBee AI Club designed this fictional exercise around the five questions in K2.
+Give the AI only the input below. Keep the checks for yourself.
+You can do this without connecting an inbox or task manager.
+
+[Exercise input]
+Product meeting notes
+[A] Sales says the customer wants to export orders as a CSV file by Friday.
+[B] The engineering lead says older orders need a compatibility check. We cannot
+    give a release date today.
+[C] Lin, the product lead, says, “I’ll update the customer on the assessment on Friday.”
+
+Draft one internal action item. Give the owner, action, deadline, open questions
+and a source letter for each judgement. Mark unsupported fields “unconfirmed”.
+Return a draft only. Do not send a message or create a task.
+
+[My draft]
+Owner and evidence       ______________________
+Action and evidence      ______________________
+Deadline and evidence    ______________________
+Open questions           ______________________
+
+[Checks]
+1. Input. [A] records the customer's preferred delivery date. [B] leaves
+   compatibility and the release date open.
+2. Decision. Lin commits to sending an update in [C]. Lin should check the
+   assessment and the wording before replying.
+3. Permissions. Read only the three notes and draft text. No access to customer
+   records or messaging tools is needed.
+4. Destination. A possible draft reads “Lin will update the customer on the CSV
+   compatibility assessment on Friday [C]. Release date unconfirmed [B].”
+   After a human review, the team can decide whether to add it to a task manager.
+5. Error check. If the draft promises a Friday release or assigns delivery to
+   engineering, check [A] and [B]. Remove the unsupported commitment, record
+   the correction and check again.
+
+[Change one condition]
+Replace all of [C] with “Lin, the product lead, asks who could reply on Friday.”
+Nobody has accepted the task. The owner and deadline are both unconfirmed.
+Friday is a suggestion.
