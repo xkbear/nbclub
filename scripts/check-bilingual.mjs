@@ -18,6 +18,19 @@ for (const zh of recaps) {
 }
 for (const file of pages) {
   const html = read(file), english = html.includes('<html lang="en-NZ"');
+  if (english) {
+    const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? '';
+    const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/i)?.[1] ?? '';
+    const feeds = [...head.matchAll(/<link\b[^>]*>/gi)]
+      .map(([link]) => link)
+      .filter(link => /\brel=["']alternate["']/i.test(link) && /\btype=["']application\/rss\+xml["']/i.test(link))
+      .map(link => link.match(/\bhref=["']([^"']+)["']/i)?.[1]);
+    assert.equal(feeds[0], 'https://new-bee.club/feed-en.xml', file + ' must advertise the English feed first');
+    for (const [url, label] of [['feed-en.xml', 'English RSS'], ['feed.xml', 'Chinese RSS']]) {
+      assert(feeds.includes('https://new-bee.club/' + url), file + ' missing feed ' + url);
+      assert(footer.includes('href="' + url + '">' + label + '</a>'), file + ' missing footer link ' + label);
+    }
+  }
   // In bilingual event programmes the illustration and scannable QR may be shared,
   // but every text-bearing poster and its thumbnail must use the English edition.
   if (english && file.startsWith('event-') && html.includes('class="tea-programme"')) {
