@@ -92,6 +92,28 @@ for (const file of [...pages.filter(f => f.endsWith('-en.html') || f === 'new-ze
 }
 assert(read('apply-en.html').includes('id="application-form"'));
 
+// A downloaded sheet must lead back to the exercise in either language.
+const worksheets = [
+  ['booking-change-check.txt', 'event-2026-06-05-w1', 'booking-check'],
+  ['w2-content-brief.txt', 'event-2026-07-17-w2', 'six-step-workflow'],
+  ['w3-one-coin.txt', 'event-2026-09-04-w3', 'one-coin'],
+  ['k2-meeting-check.txt', 'event-2026-06-26-k2', 'meeting-check']
+];
+for (const [name, stem, id] of worksheets) {
+  const path = 'assets/resources/' + name;
+  const urls = read(path).split(/\s+/);
+  for (const suffix of ['.html', '-en.html']) {
+    const file = stem + suffix;
+    const url = origin + file + '#' + id;
+    assert(urls.includes(url), name + ': missing link to ' + url);
+    const body = article(read(file));
+    assert.equal(body.split('id="' + id + '"').length, 2, file + ': missing or duplicate #' + id);
+    assert(body.includes('href="' + path + '" download'), file + ': missing download for ' + name);
+  }
+}
+assert(read('assets/resources/w2-content-brief.txt').split(/\s+/).includes(origin + 'new-zealand-ai-club.html#content-workflow'));
+assert(article(read('new-zealand-ai-club.html')).includes('id="content-workflow"'));
+
 const meetingSheet = 'assets/resources/k2-meeting-check.txt';
 const exercise = read(meetingSheet);
 const methods = [
