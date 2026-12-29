@@ -112,7 +112,32 @@ for (const [name, stem, id] of worksheets) {
   }
 }
 assert(read('assets/resources/w2-content-brief.txt').split(/\s+/).includes(origin + 'new-zealand-ai-club.html#content-workflow'));
-assert(article(read('new-zealand-ai-club.html')).includes('id="content-workflow"'));
+// Keep the public W2 landing point usable without client-side navigation.
+const contentGuides = ['xin-xilan-ai-club.html', 'new-zealand-ai-club.html'];
+for (const file of contentGuides) {
+  const body = article(read(file));
+  const paired = read(file).match(/<script src="assets\/event-passage\.js[^"]*" data-shared-sections="([^"]+)" defer>/)?.[1].split(/\s+/);
+  assert(paired?.includes('content-workflow'), file + ': W2 language switch');
+  for (const id of paired) {
+    for (const guide of contentGuides) {
+      assert.equal(article(read(guide)).split('id="' + id + '"').length, 2, guide + ': missing or duplicate #' + id);
+    }
+  }
+  assert.equal(body.split('id="content-workflow"').length, 2, file + ': expected one W2 landing point');
+  const card = body.match(/<article\b[^>]*\bid="content-workflow"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  assert(card, file + ': W2 card missing');
+  const links = [...card.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
+  assert(links.some(tag => tag.includes('href="assets/resources/w2-content-brief.txt"') && /\sdownload\b/.test(tag)),
+    file + ': W2 card needs the bilingual worksheet');
+  for (const [suffix, lang] of [['.html', 'zh-CN'], ['-en.html', 'en-NZ']]) {
+    const target = 'event-2026-07-17-w2' + suffix + '#six-step-workflow';
+    assert(links.some(tag => tag.includes('href="' + target + '"') && tag.includes('hreflang="' + lang + '"')),
+      file + ': W2 card needs a direct link to ' + target);
+  }
+  for (const index of ['llms.txt', 'llms-full.txt']) {
+    assert(read(index).includes(origin + file + '#content-workflow'), index + ': missing W2 guide ' + file);
+  }
+}
 
 const meetingSheet = 'assets/resources/k2-meeting-check.txt';
 const exercise = read(meetingSheet);
@@ -247,8 +272,8 @@ for (const suffix of ['', '-en']) {
   assert(article(read('event-2026-11-14-k7' + suffix + '.html')).includes('event-2026-09-25-k5' + suffix + '.html#product-market'));
 }
 
-// Page links stay valid without JavaScript. The enhancement should only pass on real article anchors.
-{
+// Page links stay valid without JavaScript. The enhancement should only pass on shared article anchors.
+for (const sharedSections of [undefined, 'one-coin']) {
   const makeLink = href => ({
     getAttribute: () => href,
     setAttribute: (name, value) => { assert.equal(name, 'href'); href = value; }
@@ -257,6 +282,7 @@ for (const suffix of ['', '-en']) {
   const links = [makeLink(target), makeLink(target), makeLink(target), makeLink('events.html')];
   const events = {};
   const document = {
+    currentScript: {dataset: {sharedSections}},
     querySelector: () => links[0],
     querySelectorAll: () => links,
     getElementById: id => ['story-game', 'one-coin', 'nav'].includes(id)
@@ -270,7 +296,8 @@ for (const suffix of ['', '-en']) {
     location.hash = hash;
     events.hashchange();
     for (const link of links.slice(0, 3)) {
-      assert.equal(link.getAttribute('href'), target + (['#one-coin', '#story-game'].includes(hash) ? hash : ''));
+      const paired = hash === '#one-coin' || (!sharedSections && hash === '#story-game');
+      assert.equal(link.getAttribute('href'), target + (paired ? hash : ''));
     }
     assert.equal(links[3].getAttribute('href'), 'events.html');
   }
