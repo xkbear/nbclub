@@ -29,6 +29,7 @@ Reading these website pages is separate from joining the club or attending an ev
 - 中文内容工作流练习与双语任务模板（W2）：https://new-bee.club/xin-xilan-ai-club.html#content-workflow
 - English content workflow, six stages and four review checkpoints: https://new-bee.club/new-zealand-ai-club.html#content-workflow
 - W1 follow-up exercise with fictional bookings, Chinese: https://new-bee.club/event-2026-06-05-w1.html#booking-check
+- 中文指南 · 预约冲突与取消请求核对（W1）：https://new-bee.club/xin-xilan-ai-club.html#booking-check
 - English guide to the booking exercise: https://new-bee.club/new-zealand-ai-club.html#booking-check
 - Bilingual sample emails and answer key, plain text: https://new-bee.club/assets/resources/booking-change-check.txt
 - Knight on weekly industry briefs and sales decisions: https://new-bee.club/event-2026-05-04.html#industry-brief
@@ -36,7 +37,9 @@ Reading these website pages is separate from joining the club or attending an ev
 - ListeningDesk, a six-person needs survey and a live audio problem: https://new-bee.club/event-2026-10-15-k6.html#listeningdesk
 - Cindy demonstration, building a first playable prototype: https://new-bee.club/event-2026-11-14-k7.html#first-playable
 - W2 Chinese and English content brief worksheet (TXT), prepared by the club from the recap; free to read without membership or login: https://new-bee.club/assets/resources/w2-content-brief.txt
+- 中文指南 · 三行会议记录与业务流程检查（K2）：https://new-bee.club/xin-xilan-ai-club.html#business-workflow
 - English business workflow checklist, five questions: https://new-bee.club/new-zealand-ai-club.html#business-workflow
+- 中文指南 · 七天家庭行动表（K6）：https://new-bee.club/xin-xilan-ai-club.html#family-practice
 - English one-week family practice summary: https://new-bee.club/new-zealand-ai-club.html#family-practice
 - People, governance and public sources: https://new-bee.club/new-zealand-ai-club.html#organisation-sources
 

@@ -112,30 +112,42 @@ for (const [name, stem, id] of worksheets) {
   }
 }
 assert(read('assets/resources/w2-content-brief.txt').split(/\s+/).includes(origin + 'new-zealand-ai-club.html#content-workflow'));
-// Keep the public W2 landing point usable without client-side navigation.
+// Each shared exercise must work both as a landing page and without client-side switching.
 const contentGuides = ['xin-xilan-ai-club.html', 'new-zealand-ai-club.html'];
+const guideExercises = [
+  ['booking-check', 'event-2026-06-05-w1', 'booking-check', 'booking-change-check.txt'],
+  ['content-workflow', 'event-2026-07-17-w2', 'six-step-workflow', 'w2-content-brief.txt'],
+  ['business-workflow', 'event-2026-06-26-k2', 'meeting-check', 'k2-meeting-check.txt'],
+  ['family-practice', 'event-2026-10-15-k6', 'family-week']
+];
 for (const file of contentGuides) {
   const body = article(read(file));
   const paired = read(file).match(/<script src="assets\/event-passage\.js[^"]*" data-shared-sections="([^"]+)" defer>/)?.[1].split(/\s+/);
-  assert(paired?.includes('content-workflow'), file + ': W2 language switch');
+  assert(paired, file + ': missing guide language settings');
   for (const id of paired) {
     for (const guide of contentGuides) {
       assert.equal(article(read(guide)).split('id="' + id + '"').length, 2, guide + ': missing or duplicate #' + id);
     }
   }
-  assert.equal(body.split('id="content-workflow"').length, 2, file + ': expected one W2 landing point');
-  const card = body.match(/<article\b[^>]*\bid="content-workflow"[^>]*>([\s\S]*?)<\/article>/)?.[1];
-  assert(card, file + ': W2 card missing');
-  const links = [...card.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
-  assert(links.some(tag => tag.includes('href="assets/resources/w2-content-brief.txt"') && /\sdownload\b/.test(tag)),
-    file + ': W2 card needs the bilingual worksheet');
-  for (const [suffix, lang] of [['.html', 'zh-CN'], ['-en.html', 'en-NZ']]) {
-    const target = 'event-2026-07-17-w2' + suffix + '#six-step-workflow';
-    assert(links.some(tag => tag.includes('href="' + target + '"') && tag.includes('hreflang="' + lang + '"')),
-      file + ': W2 card needs a direct link to ' + target);
-  }
-  for (const index of ['llms.txt', 'llms-full.txt']) {
-    assert(read(index).includes(origin + file + '#content-workflow'), index + ': missing W2 guide ' + file);
+  for (const [id, event, section, sheet] of guideExercises) {
+    const context = file + '#' + id;
+    assert(paired.includes(id), context + ': must keep this section on language change');
+    const card = body.match(new RegExp('<article\\b[^>]*\\bid="' + id + '"[^>]*>([\\s\\S]*?)</article>'))?.[1];
+    assert(card, context + ': missing resource');
+    const links = [...card.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
+    if (sheet) {
+      assert(links.some(tag => tag.includes('href="assets/resources/' + sheet + '"') && /\sdownload\b/.test(tag)),
+        context + ': missing worksheet ' + sheet);
+    }
+    for (const [suffix, lang] of [['.html', 'zh-CN'], ['-en.html', 'en-NZ']]) {
+      const target = event + suffix + '#' + section;
+      assert(links.some(tag => tag.includes('href="' + target + '"') && tag.includes('hreflang="' + lang + '"')),
+        context + ': missing direct link to ' + target);
+      assert(article(read(event + suffix)).includes('id="' + section + '"'), target + ': missing destination');
+    }
+    for (const index of ['llms.txt', 'llms-full.txt']) {
+      assert(read(index).includes(origin + context), index + ': missing ' + context);
+    }
   }
 }
 
