@@ -167,10 +167,8 @@ for (const [stem, ids] of methods) {
     for (const id of ids) {
       assert(head?.includes('href="#' + id + '"'), file + ': no shortcut for ' + id);
       assert.equal(body.split('id="' + id + '"').length, 2, file + ': non-unique or missing ' + id);
-      if (id !== 'practice-brief') {
-        for (const guide of ['llms.txt', 'llms-full.txt']) {
-          assert(read(guide).includes(origin + file + '#' + id), guide + ': ' + file + '#' + id);
-        }
+      for (const guide of ['llms.txt', 'llms-full.txt']) {
+        assert(read(guide).includes(origin + file + '#' + id), guide + ': ' + file + '#' + id);
       }
     }
     if (!ids.includes('meeting-check')) continue;
@@ -282,6 +280,36 @@ for (const suffix of ['', '-en']) {
   assert.equal(post.hasPart.encoding.contentUrl, origin + worksheet);
   assert(article(read('event-2026-12-18-w5' + suffix + '.html')).includes('event-2026-06-05-w1' + suffix + '.html#booking-check'));
   assert(article(read('event-2026-11-14-k7' + suffix + '.html')).includes('event-2026-09-25-k5' + suffix + '.html#product-market'));
+}
+
+// Links to the exercise must work before the archive filters or language switch run.
+for (const suffix of ['.html', '-en.html']) {
+  const meeting = 'event-2026-06-26-k2' + suffix + '#meeting-check';
+  const w2 = 'event-2026-07-17-w2' + suffix;
+  const brief = w2 + '#practice-brief';
+  const exercise = article(read('events' + suffix)).match(/<p id="customer-update">([\s\S]*?)<\/p>/)?.[1];
+  for (const href of [meeting, brief]) {
+    assert(exercise?.includes('href="' + href + '"'), 'Archive exercise must link to ' + href);
+  }
+  assert(article(read('apply' + suffix)).includes('href="' + brief + '"'), 'Missing public example on apply' + suffix);
+  const worksheet = article(read(w2)).match(/<section aria-labelledby="practice-brief">([\s\S]*?)<\/section>/)?.[1];
+  assert(worksheet?.includes('href="' + meeting + '"') && worksheet.includes('<textarea id="content-brief-template" readonly'), w2);
+  const post = [...read(w2).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(m => JSON.parse(m[1])).find(record => record['@type'] === 'BlogPosting');
+  assert.equal(post.hasPart.url, origin + brief);
+  assert.equal(post.hasPart.inLanguage, post.inLanguage);
+  assert.equal(post.hasPart.encoding.contentUrl, origin + 'assets/resources/w2-content-brief.txt');
+  for (const [stem, ids] of [
+    ['events', 'w5-notice latest-recap past-invitation archive-title customer-update'],
+    ['event-2026-11-15-nxt', 'replay projects awards'],
+    ['event-2026-12-18-w5', 'talks live']
+  ]) {
+    const page = read(stem + suffix);
+    assert(page.includes('<script src="assets/event-passage.js" data-shared-sections="' + ids + '" defer></script>'), stem + suffix);
+    for (const id of ids.split(' ')) {
+      assert.equal(article(page).split('id="' + id + '"').length, 2, stem + suffix + '#' + id);
+    }
+  }
 }
 
 // Page links stay valid without JavaScript. The enhancement should only pass on shared article anchors.
