@@ -155,7 +155,7 @@ const meetingSheet = 'assets/resources/k2-meeting-check.txt';
 const exercise = read(meetingSheet);
 const methods = [
   ['event-2026-06-26-k2', ['workflow-checklist', 'meeting-check']],
-  ['event-2026-07-17-w2', ['six-step-workflow', 'human-checkpoints', 'practice-brief']],
+  ['event-2026-07-17-w2', ['six-step-workflow', 'human-checkpoints', 'practice-brief', 'customer-reply']],
   ['event-2026-10-15-k6', ['family-week', 'five-questions']]
 ];
 for (const [stem, ids] of methods) {
@@ -287,13 +287,24 @@ for (const suffix of ['.html', '-en.html']) {
   const meeting = 'event-2026-06-26-k2' + suffix + '#meeting-check';
   const w2 = 'event-2026-07-17-w2' + suffix;
   const brief = w2 + '#practice-brief';
+  const reply = w2 + '#customer-reply';
+  const notes = article(read('event-2026-06-26-k2' + suffix))
+    .match(/<h2 id="meeting-check">([\s\S]*?)<\/h2>([\s\S]*?)<h2/)?.[2];
+  assert(notes?.includes('href="' + reply + '"'), 'Missing return from K2 to ' + reply);
+  const guide = read(suffix === '.html' ? 'xin-xilan-ai-club.html' : 'new-zealand-ai-club.html');
+  const card = article(guide).match(/<article[^>]+id="content-workflow">([\s\S]*?)<\/article>/)?.[1];
+  assert(card?.includes('href="' + reply + '"'), 'Missing guide link to ' + reply);
   const exercise = article(read('events' + suffix)).match(/<p id="customer-update">([\s\S]*?)<\/p>/)?.[1];
-  for (const href of [meeting, brief]) {
+  for (const href of [meeting, brief, reply]) {
     assert(exercise?.includes('href="' + href + '"'), 'Archive exercise must link to ' + href);
   }
   assert(article(read('apply' + suffix)).includes('href="' + brief + '"'), 'Missing public example on apply' + suffix);
   const worksheet = article(read(w2)).match(/<section aria-labelledby="practice-brief">([\s\S]*?)<\/section>/)?.[1];
   assert(worksheet?.includes('href="' + meeting + '"') && worksheet.includes('<textarea id="content-brief-template" readonly'), w2);
+  const sample = worksheet.split('<h3 id="customer-reply">')[1];
+  assert(sample?.includes('href="' + meeting + '"'), 'Missing meeting notes at ' + reply);
+  const other = 'event-2026-07-17-w2' + (suffix === '.html' ? '-en.html' : '.html');
+  assert(sample.includes('href="' + other + '#customer-reply"'), 'Missing reply translation at ' + reply);
   const post = [...read(w2).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .map(m => JSON.parse(m[1])).find(record => record['@type'] === 'BlogPosting');
   assert.equal(post.hasPart.url, origin + brief);
