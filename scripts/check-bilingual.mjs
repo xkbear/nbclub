@@ -301,6 +301,16 @@ for (const suffix of ['.html', '-en.html']) {
   assert(article(read('apply' + suffix)).includes('href="' + brief + '"'), 'Missing public example on apply' + suffix);
   const worksheet = article(read(w2)).match(/<section aria-labelledby="practice-brief">([\s\S]*?)<\/section>/)?.[1];
   assert(worksheet?.includes('href="' + meeting + '"') && worksheet.includes('<textarea id="content-brief-template" readonly'), w2);
+  // A saved copy has to stand on its own, including when opened away from the website.
+  const file = read('assets/resources/w2-content-brief.txt');
+  const halves = file.split('\nEnglish worksheet\n');
+  assert.equal(halves.length, 2, 'Missing English worksheet boundary');
+  const local = suffix === '.html' ? halves[0].split('\n中文填写区\n')[1] : halves[1];
+  const form = worksheet.match(/<textarea id="content-brief-template"[^>]*>([\s\S]*?)<\/textarea>/)?.[1].trim();
+  assert(form && local?.includes(form), 'Keep the copyable fields in the download for ' + w2);
+  const links = local.trim().split(/\r?\n/).filter(line => line.startsWith(origin));
+  assert.deepEqual(links, [origin + meeting, origin + reply], 'From notes to replies in the same language for ' + w2);
+  for (const source of ['[A]', '[B]', '[C]']) assert(local.includes(source), 'Missing meeting note ' + source);
   const sample = worksheet.split('<h3 id="customer-reply">')[1];
   assert(sample?.includes('href="' + meeting + '"'), 'Missing meeting notes at ' + reply);
   const other = 'event-2026-07-17-w2' + (suffix === '.html' ? '-en.html' : '.html');

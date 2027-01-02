@@ -33,6 +33,25 @@ AI 提出的候选选题：
 发布负责人：
 最终版本与复盘记录：
 
+练习　客户希望周五用上功能，我们能答应什么？
+先蜂会根据 K2 的虚构会议记录设计了这道练习。
+[A] 客户希望周五前能把订单导出为 CSV。
+[B] 工程团队还要检查旧订单是否兼容，上线日期待定。
+[C] 小林说：“我周五把评估进展回复给客户。”
+原始笔记
+https://new-bee.club/event-2026-06-26-k2.html#meeting-check
+
+请 AI 只根据 [A] 至 [C]，以小林的口吻给客户写两句话。保留草稿，不发送。
+我的草稿　____________________
+哪一句是承诺？哪条记录支持它？　____________________
+把 [C] 换成小林问“谁愿意周五回复客户？”，再写一版。
+需要删掉的承诺　____________________
+第二版草稿　____________________
+发出前由谁核对？还缺什么确认？　____________________
+
+写完再对照两版回复，检查有没有把反馈日期写成上线日期。
+https://new-bee.club/event-2026-07-17-w2.html#customer-reply
+
 English worksheet
 -----------------
 Content task:
@@ -45,6 +64,27 @@ Deliverables: text / image suggestions / page preview
 Human reviews: topic / facts / risks / final publication
 Person responsible for publication:
 Final version and reflection notes:
+
+Exercise   The customer wants the feature by Friday. What can we promise?
+NewBee AI Club adapted this exercise from the fictional K2 meeting notes.
+[A] The customer wants to export orders as a CSV file by Friday.
+[B] Engineering still needs to check older orders for compatibility.
+    The release date is open.
+[C] Lin says, “I’ll update the customer on the assessment on Friday.”
+Read the original notes
+https://new-bee.club/event-2026-06-26-k2-en.html#meeting-check
+
+Ask AI to draft two sentences to the customer in Lin’s voice using only
+[A] to [C]. Keep the draft for review. Do not send it.
+My draft   ____________________
+What have I promised? Which line supports it?   ____________________
+Replace [C] with Lin asking, “Who could reply on Friday?” Try again.
+Promise to remove   ____________________
+Second draft   ____________________
+Who should check it? What still needs confirming?   ____________________
+
+Compare both replies. Did you turn an update into a release date?
+https://new-bee.club/event-2026-07-17-w2-en.html#customer-reply
 
 公开资料阅读与俱乐部会员、单场活动参加要求分开。咨询：office@new-bee.club
 Access to public resources is separate from club membership and individual event requirements. Enquiries: office@new-bee.club
